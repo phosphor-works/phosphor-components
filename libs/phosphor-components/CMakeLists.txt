@@ -46,6 +46,12 @@ endif()
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+# AUTOMOC creates each target's <target>_autogen/include during the build, and
+# the resource object libraries qt_add_qml_module adds compile with that path
+# before it exists, so -Wmissing-include-dirs fires in a clean build. The same
+# suppression as every other directory of the suite that builds a QML module.
+set_property(DIRECTORY APPEND PROPERTY COMPILE_OPTIONS "-Wno-missing-include-dirs")
+
 if(NOT DEFINED KDE_INSTALL_QMLDIR)
     include(GNUInstallDirs)
     set(KDE_INSTALL_QMLDIR ${CMAKE_INSTALL_LIBDIR}/qt6/qml)
