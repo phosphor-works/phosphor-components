@@ -57,6 +57,8 @@ set(_phosphor_style_qml
     qml/Phosphor/Style/Button.qml
     qml/Phosphor/Style/CheckBox.qml
     qml/Phosphor/Style/ComboBox.qml
+    qml/Phosphor/Style/Dialog.qml
+    qml/Phosphor/Style/DialogButtonBox.qml
     qml/Phosphor/Style/Frame.qml
     qml/Phosphor/Style/ItemDelegate.qml
     qml/Phosphor/Style/Label.qml
@@ -71,6 +73,7 @@ set(_phosphor_style_qml
     qml/Phosphor/Style/ScrollIndicator.qml
     qml/Phosphor/Style/ScrollView.qml
     qml/Phosphor/Style/Slider.qml
+    qml/Phosphor/Style/SpinBox.qml
     qml/Phosphor/Style/Switch.qml
     qml/Phosphor/Style/TabBar.qml
     qml/Phosphor/Style/TabButton.qml

@@ -12,11 +12,17 @@ import QtQuick
 //
 // There is no description property, and this is intended. If the name and the control do not
 // explain a setting, change the name or put a preview above the group.
+//
+// Set `modified` when the value is not the default. The row then shows a button that sends
+// `reset`. A row that is not `enabled` shows its name in the muted color.
 Item {
     id: root
 
     property string text
+    property bool modified: false
     default property alias control: slot.data
+
+    signal reset
 
     width: parent ? parent.width : implicitWidth
     implicitWidth: label.implicitWidth + slot.childrenRect.width + Metrics.space16
@@ -37,15 +43,27 @@ Item {
         id: label
 
         anchors.left: parent.left
-        anchors.right: slot.left
-        anchors.rightMargin: Metrics.space16
+        anchors.right: revert.visible ? revert.left : slot.left
+        anchors.rightMargin: revert.visible ? Metrics.space8 : Metrics.space16
         anchors.verticalCenter: parent.verticalCenter
         text: root.text
         elide: Text.ElideRight
-        color: Theme.text
+        color: root.enabled ? Theme.text : Theme.muted
         font.family: Metrics.fontUi
         font.pixelSize: Metrics.textBody
         font.weight: Metrics.weightBody
+    }
+
+    IconButton {
+        id: revert
+
+        anchors.right: slot.left
+        anchors.rightMargin: Metrics.space8
+        anchors.verticalCenter: parent.verticalCenter
+        visible: root.modified
+        iconName: "restart"
+        text: qsTr("Reset %1").arg(root.text)
+        onClicked: root.reset()
     }
 
     Item {

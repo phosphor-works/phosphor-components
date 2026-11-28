@@ -58,12 +58,17 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/BarChip.qml
     qml/Phosphor/Design/Bars.qml
     qml/Phosphor/Design/BigSlider.qml
+    qml/Phosphor/Design/ColorButton.qml
+    qml/Phosphor/Design/DropZone.qml
+    qml/Phosphor/Design/EmptyState.qml
+    qml/Phosphor/Design/ExpandRow.qml
     qml/Phosphor/Design/Fade.qml
     qml/Phosphor/Design/FlowSpring.qml
     qml/Phosphor/Design/FocusRing.qml
     qml/Phosphor/Design/Icon.qml
     qml/Phosphor/Design/IconButton.qml
     qml/Phosphor/Design/Icons.qml
+    qml/Phosphor/Design/InlineMessage.qml
     qml/Phosphor/Design/Keycap.qml
     qml/Phosphor/Design/LayoutPreview.qml
     qml/Phosphor/Design/ListRow.qml
@@ -75,13 +80,18 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/NotificationCard.qml
     qml/Phosphor/Design/PanelHeader.qml
     qml/Phosphor/Design/PanelPage.qml
+    qml/Phosphor/Design/ReorderList.qml
+    qml/Phosphor/Design/SearchField.qml
     qml/Phosphor/Design/Segmented.qml
     qml/Phosphor/Design/SettingGroup.qml
     qml/Phosphor/Design/SettingRow.qml
+    qml/Phosphor/Design/SettingSection.qml
     qml/Phosphor/Design/ShellBody.qml
+    qml/Phosphor/Design/ShortcutField.qml
     qml/Phosphor/Design/SnapSpring.qml
     qml/Phosphor/Design/Sparkline.qml
     qml/Phosphor/Design/Spinner.qml
+    qml/Phosphor/Design/Stepper.qml
     qml/Phosphor/Design/StretchIndicator.qml
     qml/Phosphor/Design/Surface.qml
     qml/Phosphor/Design/SwatchPicker.qml
