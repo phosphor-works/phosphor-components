@@ -29,7 +29,7 @@ Column {
 
     Item {
         width: parent.width
-        implicitWidth: heading.implicitWidth + trailingSlot.width + Metrics.space16
+        implicitWidth: heading.implicitWidth + trailingSlot.width + Metrics.space16 + Metrics.padCard
         implicitHeight: Math.max(Metrics.lineHeading, trailingSlot.height)
 
         Text {
@@ -53,7 +53,9 @@ Column {
         Item {
             id: trailingSlot
 
+            // The control has the same right edge as the controls of the cards below it.
             anchors.right: parent.right
+            anchors.rightMargin: Metrics.padCard
             anchors.verticalCenter: parent.verticalCenter
             width: childrenRect.width
             height: childrenRect.height
