@@ -25,9 +25,9 @@ style of Qt.
 | Type | Purpose |
 |------|---------|
 | `Button`, `ToolButton`, `TabButton`, `TabBar` | The buttons and the tab bar |
-| `CheckBox`, `RadioButton`, `Switch`, `Slider`, `ComboBox`, `TextField` | The input controls |
+| `CheckBox`, `RadioButton`, `Switch`, `Slider`, `SpinBox`, `ComboBox`, `TextField` | The input controls |
 | `Menu`, `MenuItem`, `MenuSeparator`, `ItemDelegate` | A menu and its rows |
-| `Popup`, `ToolTip`, `Frame`, `Pane`, `ApplicationWindow` | The surfaces |
+| `Popup`, `Dialog`, `DialogButtonBox`, `ToolTip`, `Frame`, `Pane`, `ApplicationWindow` | The surfaces |
 | `ScrollBar`, `ScrollIndicator`, `ScrollView` | Scrolling |
 | `BusyIndicator`, `ProgressBar`, `Label` | Progress and text |
 

@@ -16,6 +16,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Icons`), the motion types and the components of the design language. It uses only Qt.
 - The library `phosphor-style`: the `Phosphor.Style` QML module, a Qt Quick Controls style that uses the tokens.
 - The two modules came from the design-language repository, which is now the storybook that shows them.
+- The controls that a settings app needs. `Phosphor.Design` has `SettingSection`, `ExpandRow`, `ReorderList`,
+  `SearchField`, `ShortcutField`, `ColorButton`, `InlineMessage`, `EmptyState`, `DropZone` and `Stepper`, and the
+  icons `minus`, `grip`, `info` and `warning`. `Phosphor.Style` has `SpinBox`, `Dialog` and `DialogButtonBox`.
+- `SettingRow` shows a reset button when `modified` is set, and its name is muted when the row is not enabled.
 - An app can embed the libraries (phosphor-libs' `PHOSPHOR_EMBED_APP`): the install then holds only the shared
   libraries that the app's programs link, in the app's own directory. Every install rule goes through the functions of
   phosphor-libs' `cmake/PhosphorSuite.cmake`.
