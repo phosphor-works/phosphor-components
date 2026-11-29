@@ -13,6 +13,7 @@ BarChip 1.0 BarChip.qml
 Bars 1.0 Bars.qml
 BigSlider 1.0 BigSlider.qml
 ColorButton 1.0 ColorButton.qml
+CurveEditor 1.0 CurveEditor.qml
 DropZone 1.0 DropZone.qml
 EmptyState 1.0 EmptyState.qml
 ExpandRow 1.0 ExpandRow.qml

@@ -59,6 +59,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/Bars.qml
     qml/Phosphor/Design/BigSlider.qml
     qml/Phosphor/Design/ColorButton.qml
+    qml/Phosphor/Design/CurveEditor.qml
     qml/Phosphor/Design/DropZone.qml
     qml/Phosphor/Design/EmptyState.qml
     qml/Phosphor/Design/ExpandRow.qml
