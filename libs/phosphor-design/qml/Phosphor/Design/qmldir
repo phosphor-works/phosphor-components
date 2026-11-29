@@ -37,6 +37,7 @@ ParamRow 1.0 ParamRow.qml
 PickerStrip 1.0 PickerStrip.qml
 PreviewFrame 1.0 PreviewFrame.qml
 ReorderList 1.0 ReorderList.qml
+ScreenMap 1.0 ScreenMap.qml
 SearchField 1.0 SearchField.qml
 Segmented 1.0 Segmented.qml
 SettingGroup 1.0 SettingGroup.qml

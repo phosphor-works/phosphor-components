@@ -38,6 +38,7 @@ The module gives one appearance and one motion to each Phosphor app.
 | `CurveEditor` | The curve of an animation as a graph, with two handles for a bezier curve |
 | `ParamRow`, `TriggerList`, `PickerStrip`, `SplitHandle` | A parameter with a lock, the triggers of an action, a row of pictures to select from and the handle of a divider |
 | `Chip`, `Toast`, `PreviewFrame`, `SummaryTree` | A word on an item, a short message, the frame of a preview and a tree that the user reads |
+| `ScreenMap` | The monitors in their real positions, and the user selects one |
 | `IconButton`, `Badge`, `Avatar`, `Keycap`, `Meter`, `Sparkline`, `Spinner`, `Bars`, `Visualizer` | Small parts that show an action, a state or a value |
 | `Artwork`, `MonthGrid`, `LayoutPreview`, `WindowFrame` | A picture with round corners, one month, the windows of one workspace, and the window of a Phosphor app |
 
