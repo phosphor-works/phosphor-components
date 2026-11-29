@@ -11,6 +11,9 @@ T.Button {
 
     property color color: Theme.accent
     property bool showValue: true
+    // The color comes from the color scheme and not from the user. The button then shows the word
+    // and not the value.
+    property bool automatic: false
 
     readonly property string _value: color.a < 1 ? color.toString().toUpperCase() : ("#" + color.toString().slice(-6).toUpperCase())
 
@@ -21,7 +24,7 @@ T.Button {
     scale: down ? Metrics.pressScale : 1
 
     Accessible.name: text
-    Accessible.description: _value
+    Accessible.description: automatic ? qsTr("Automatic") : _value
 
     Behavior on scale {
         SnapSpring {
@@ -45,9 +48,9 @@ T.Button {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: control.showValue
-            text: control._value
-            color: control.enabled ? Theme.text : Theme.muted
-            font.family: Metrics.fontMono
+            text: control.automatic ? qsTr("Automatic") : control._value
+            color: control.enabled && !control.automatic ? Theme.text : Theme.muted
+            font.family: control.automatic ? Metrics.fontUi : Metrics.fontMono
             font.pixelSize: Metrics.textLabel
             font.weight: Metrics.weightBody
         }

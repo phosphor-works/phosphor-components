@@ -22,6 +22,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - `SettingRow` shows a reset button when `modified` is set, and its name is muted when the row is not enabled.
 - `CurveEditor` in `Phosphor.Design` shows the curve of an animation as a graph. The user moves the two handles of a
   bezier curve. `samples` draws a curve that has no handles, such as a spring, and `plain` gives a small picture.
+- More parts for a settings app in `Phosphor.Design`: `ParamRow`, `TriggerList`, `PickerStrip`, `SplitHandle`, `Chip`,
+  `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
+  `ColorButton` has `automatic` for a color that comes from the color scheme.
 - The `Slider` of `Phosphor.Style` shows the number of its value at the right of the track. `suffix` is the unit,
   `decimals` is the number of digits after the decimal point and `format` gives other text. Set `valueVisible` to
   false for a slider without the number.
