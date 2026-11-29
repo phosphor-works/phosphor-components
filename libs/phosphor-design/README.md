@@ -35,6 +35,7 @@ The module gives one appearance and one motion to each Phosphor app.
 | `NavList`, `ListRow`, `SettingGroup`, `SettingRow`, `Segmented`, `SwatchPicker` | The sidebar list, a list row, the settings rows and the small choice controls |
 | `SettingSection`, `ExpandRow`, `ReorderList`, `SearchField`, `ShortcutField`, `ColorButton` | A named part of a settings page, a row that opens, a list that the user orders, and three fields |
 | `InlineMessage`, `EmptyState`, `DropZone`, `Stepper` | A message about the state of a page, a list with no items, an area that takes files and the steps of a task |
+| `CurveEditor` | The curve of an animation as a graph, with two handles for a bezier curve |
 | `IconButton`, `Badge`, `Avatar`, `Keycap`, `Meter`, `Sparkline`, `Spinner`, `Bars`, `Visualizer` | Small parts that show an action, a state or a value |
 | `Artwork`, `MonthGrid`, `LayoutPreview`, `WindowFrame` | A picture with round corners, one month, the windows of one workspace, and the window of a Phosphor app |
 
