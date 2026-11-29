@@ -26,6 +26,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
   `ColorButton` has `automatic` for a color that comes from the color scheme.
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
+- The surfaces of window placement in `Phosphor.Design`. `Osd` is the on-screen display: an icon, a name and a value,
+  with a picture above them or in the place of the icon. `LayoutCard` is one layout in a list. `ZoneFrame` is a zone
+  on the screen while the user moves a window. `WindowThumb` is a window that the user selects for a zone.
+- `LayoutPreview` shows the zones of a layout: `label` is the number of a zone, `selected` gives a zone the accent
+  color and `axis` adds the arrows of a strip. The icon `unlock` is new.
 - `NavList` has headings for a list that many apps add pages to. An entry with `heading: true` names the entries
   below it, and it goes away when none of them shows. `currentItem` is the row of the current page, for a view that
   scrolls the list.
