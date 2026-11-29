@@ -31,6 +31,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   on the screen while the user moves a window. `WindowThumb` is a window that the user selects for a zone.
 - `LayoutPreview` shows the zones of a layout: `label` is the number of a zone, `selected` gives a zone the accent
   color and `axis` adds the arrows of a strip. The icon `unlock` is new.
+- `Surface` and `Osd` have `edge`. Set it to false when a surface pack draws the corners, the border and the glow.
 - `NavList` has headings for a list that many apps add pages to. An entry with `heading: true` names the entries
   below it, and it goes away when none of them shows. `currentItem` is the row of the current page, for a view that
   scrolls the list.
