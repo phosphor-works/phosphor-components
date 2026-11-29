@@ -22,13 +22,17 @@ import QtQuick.Shapes
 //       QuickSettings { id: panel }
 //   }
 //
+// `edge` is the edge of the screen that has the bar: "top" or "bottom". At the bottom edge, the
+// drawer opens above the bar, and its content is next to the bar.
+//
 // The edge has the spectrum. No other item in the shell has it. The edge becomes bright when the
 // shell body changes shape, and the glow fades in `Motion.glowFade`.
 Item {
     id: root
 
     // ── The bar ─────────────────────────────────────────────────────────────
-    property rect bar: Qt.rect(12, 10, width - 24, Metrics.barHeight)
+    property string edge: "top"
+    property rect bar: edge === "bottom" ? Qt.rect(12, height - 10 - Metrics.barHeight, width - 24, Metrics.barHeight) : Qt.rect(12, 10, width - 24, Metrics.barHeight)
     property alias barContent: barHost.data
 
     // ── The drawer ──────────────────────────────────────────────────────────
@@ -44,6 +48,7 @@ Item {
     property real energy: 0
 
     readonly property real drawerHeight: Math.max(0, _h)
+    readonly property bool _up: edge === "bottom"
     readonly property real _edge: 30 // a drawer keeps this far from the bar's ends, so both fillets fit
     property real _x: 0
     property real _w: 0
@@ -177,6 +182,12 @@ Item {
         id: halo
 
         anchors.fill: parent
+        // The outline is the outline of a bar at the top. A mirror about the middle of the bar
+        // puts the drawer above the bar.
+        transform: Scale {
+            yScale: root._up ? -1 : 1
+            origin.y: root.bar.y + root.bar.height / 2
+        }
         visible: Theme.glow && root.energy > 0.01
         opacity: root.energy * 0.75
         layer.enabled: visible
@@ -222,6 +233,10 @@ Item {
     Shape {
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
+        transform: Scale {
+            yScale: root._up ? -1 : 1
+            origin.y: root.bar.y + root.bar.height / 2
+        }
 
         ShapePath {
             strokeColor: "transparent"
@@ -284,15 +299,19 @@ Item {
     // centered while this item changes shape.
     Item {
         x: root._x
-        y: root.bar.y + root.bar.height + (root.fused ? 0 : Metrics.surfaceGap)
+        y: root._up ? root.bar.y - (root.fused ? 0 : Metrics.surfaceGap) - height : root.bar.y + root.bar.height + (root.fused ? 0 : Metrics.surfaceGap)
         width: Math.max(0, root._w)
         height: Math.max(0, root._h)
         clip: true
+        // A closed drawer has no content: the content takes no key and draws nothing.
+        visible: root._h > 0.5
 
         Item {
             id: host
 
             x: (parent.width - width) / 2
+            // The side of the content that is next to the bar shows first.
+            y: root._up ? parent.height - height : 0
             width: root.contentWidth
             height: root.contentHeight
         }
