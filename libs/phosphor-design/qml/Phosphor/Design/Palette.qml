@@ -13,7 +13,8 @@ import QtQuick.Templates as T
 // right, for example the group of a command. `keys` is the shortcut, one entry for each key.
 //
 // The palette has no title, no count and no line of key hints. The list becomes shorter while the
-// user types. A list with no item is an icon.
+// user types. A search with no result is an icon. With no text and no item, the palette is the
+// field only.
 //
 //   Palette {
 //       model: commands.matches(query)
@@ -37,7 +38,9 @@ Item {
     }
 
     implicitWidth: 520
-    implicitHeight: field.height + Metrics.gap + (model.length > 0 ? Math.min(model.length, rows) * Metrics.listRowHeight : Metrics.rowHeight)
+    readonly property bool _nothing: model.length === 0 && query.trim() !== ""
+
+    implicitHeight: field.height + (model.length > 0 ? Metrics.gap + Math.min(model.length, rows) * Metrics.listRowHeight : _nothing ? Metrics.gap + Metrics.rowHeight : 0)
 
     onModelChanged: current = Math.max(0, Math.min(current, model.length - 1))
 
@@ -159,7 +162,7 @@ Item {
     Icon {
         y: field.height + Metrics.gap + (Metrics.rowHeight - height) / 2
         anchors.horizontalCenter: parent.horizontalCenter
-        visible: root.model.length === 0
+        visible: root._nothing
         name: "search"
         size: Metrics.iconLarge
         color: Theme.muted
