@@ -24,15 +24,16 @@ import QtQuick.Templates as T
 // has its issues in a different place.
 //
 // The kind is at the left of the first highlight of that kind, so a release reads as a short
-// list for each kind. `kinds` gives the kinds and their names, in the order of the filter. The
-// field searches the text and the versions, and the filter shows one kind.
+// list for each kind. The suite has three kinds: New, Changed and Fixed. An app cannot add a kind,
+// so the release notes of each app read the same. A change that removes something is "Changed".
+// The field searches the text and the versions, and the filter shows one kind.
 //
 // Set `failed` when the app cannot read its release file.
 Item {
     id: root
 
     property var releases: []
-    property var kinds: [
+    readonly property var kinds: [
         {
             "id": "new",
             "text": qsTr("New")
