@@ -26,7 +26,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
   `ColorButton` has `automatic` for a color that comes from the color scheme.
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
-- 33 more icons, for the items that the mockups drew with the icon of a different item: `airplane`, `contrast`,
+- `ShellBody` has `edge` for a bar at the bottom edge of the screen. The drawer then opens above the bar.
+- 37 more icons, for the items that the mockups drew with the icon of a different item: `airplane`, `contrast`,
   `hibernate`, `bolt`, `leaf`, `batteryCharging`, `micOff`, `camera`, `eye`, `eyeOff`, `calendar`, `palette`, `text`,
   `shield`, `agent`, `window`, `tabs`, `float`, `splitRight`, `splitDown`, `layers`, `fullscreen`, `copy`, `paste`,
   `trash`, `undo`, `reply`, `pin`, `filter`, `link`, `external`, `upload`, `home`, `star`, `help`, `more` and
