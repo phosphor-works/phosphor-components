@@ -65,6 +65,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/EmptyState.qml
     qml/Phosphor/Design/ExpandRow.qml
     qml/Phosphor/Design/Fade.qml
+    qml/Phosphor/Design/FindBar.qml
     qml/Phosphor/Design/FlowSpring.qml
     qml/Phosphor/Design/FocusRing.qml
     qml/Phosphor/Design/Icon.qml
@@ -82,6 +83,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/NavList.qml
     qml/Phosphor/Design/NotificationCard.qml
     qml/Phosphor/Design/Osd.qml
+    qml/Phosphor/Design/Palette.qml
     qml/Phosphor/Design/PanelHeader.qml
     qml/Phosphor/Design/PanelPage.qml
     qml/Phosphor/Design/ParamRow.qml
@@ -101,11 +103,13 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/Sparkline.qml
     qml/Phosphor/Design/Spinner.qml
     qml/Phosphor/Design/SplitHandle.qml
+    qml/Phosphor/Design/StatusMark.qml
     qml/Phosphor/Design/Stepper.qml
     qml/Phosphor/Design/StretchIndicator.qml
     qml/Phosphor/Design/SummaryTree.qml
     qml/Phosphor/Design/Surface.qml
     qml/Phosphor/Design/SwatchPicker.qml
+    qml/Phosphor/Design/TabStrip.qml
     qml/Phosphor/Design/Theme.qml
     qml/Phosphor/Design/Tile.qml
     qml/Phosphor/Design/Tint.qml
@@ -114,6 +118,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/TriggerList.qml
     qml/Phosphor/Design/Visualizer.qml
     qml/Phosphor/Design/WindowFrame.qml
+    qml/Phosphor/Design/WindowTab.qml
     qml/Phosphor/Design/WindowThumb.qml
     qml/Phosphor/Design/WorkspaceStrip.qml
     qml/Phosphor/Design/ZoneFrame.qml

@@ -3,21 +3,25 @@
 
 import QtQuick
 
-// One key of a shortcut.
+// One key of a shortcut. `lit` is a key that the app waits for now, for example the label of a
+// link that the user selects with the keyboard. `dim` is a key that the user pressed already.
 Rectangle {
     property string text
+    property bool lit: false
+    property bool dim: false
 
     implicitWidth: Math.max(22, label.implicitWidth + 14)
     implicitHeight: 22
     radius: Metrics.radiusInner
-    color: Theme.track
+    color: lit ? Theme.accent : Theme.track
+    opacity: dim ? Theme.disabled : 1
 
     Text {
         id: label
 
         anchors.centerIn: parent
         text: parent.text
-        color: Theme.text
+        color: parent.lit ? Theme.ink : Theme.text
         font.family: Metrics.fontMono
         font.pixelSize: Metrics.textCaption
         font.weight: Metrics.weightBody

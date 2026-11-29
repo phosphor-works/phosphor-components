@@ -32,6 +32,7 @@ The module gives one appearance and one motion to each Phosphor app.
 | `FocusRing`, `StretchIndicator` | The keyboard focus ring, and the selection indicator of each list, tab bar and segmented control |
 | `ShellBody`, `Surface`, `PanelPage`, `PanelHeader` | The bar and its open panel as one shape, a shell surface that does not touch the bar, and the pages of a panel |
 | `BarChip`, `WorkspaceStrip`, `Tile`, `BigSlider`, `NotificationCard` | The controls of the bar and of the shell panels |
+| `Palette`, `FindBar`, `TabStrip`, `WindowTab`, `StatusMark` | The parts of an app with tabs and commands: a field with the items that match, the bar that finds text, the tabs of a window and the mark for the state of a task |
 | `ReleaseNotes` | The changes of each release of an app, with a search and a filter for the kind of change. Each app shows its release notes with it |
 | `Osd`, `LayoutCard`, `ZoneFrame`, `WindowThumb` | The surfaces of window placement: the on-screen display, one layout in a list, a zone on the screen and a window that the user selects |
 | `NavList`, `ListRow`, `SettingGroup`, `SettingRow`, `Segmented`, `SwatchPicker` | The sidebar list with its headings and lists below a parent, a list row, the settings rows and the small choice controls |
