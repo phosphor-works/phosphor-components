@@ -26,6 +26,12 @@ import QtQuick.Templates as T
 // between two groups. `compact` makes the list a column of icons for a narrow window. The
 // categories then go away, and a page with no icon shows its first letter.
 //
+// An entry with `heading: true` is the name of the entries below it, as far as the next heading.
+// It is not a button and it does not close. A heading goes away when no entry below it shows, so a
+// part of the list that has no page has no name. The compact list shows a heading as a line.
+//
+//   { heading: true, text: "Appearance" }, { id: "style", text: "Style" }
+//
 // An entry with `children` and `drill: true` is a parent with a list of its own. Its row replaces
 // the list with that list, and a row at the top goes back. `scope` is the parent that the list
 // shows. The list changes `scope` to show the current page. A parent can have an `id`. It is then
@@ -43,6 +49,10 @@ Item {
     // The `id` of the drill parent that the list shows, or its `text` when it has no `id`. Empty
     // shows the top list.
     property string scope
+
+    // The row that shows the selection. A view that scrolls the list uses it to keep the current
+    // page in view.
+    readonly property Item currentItem: _marked
 
     signal picked(string id)
 
@@ -137,7 +147,7 @@ Item {
             ] : [];
             out.push({
                 "text": entry.text,
-                "children": own.concat(entry.children.filter(child => child.children === undefined && child.divider !== true))
+                "children": own.concat(entry.children.filter(child => child.children === undefined && child.divider !== true && child.heading !== true))
             });
             out = out.concat(_flat(entry.children.filter(child => child.children !== undefined)));
         }
@@ -168,6 +178,25 @@ Item {
 
     function _matches(text: string): bool {
         return _needle === "" || text.toLowerCase().includes(_needle);
+    }
+
+    // True when an entry below the heading at `index` shows. The part of a heading ends at the
+    // next heading.
+    function _partShows(entries: var, index: int): bool {
+        for (let i = index + 1; i < entries.length; ++i) {
+            const entry = entries[i];
+            if (entry.heading === true)
+                return false;
+            if (entry.divider === true)
+                continue;
+            if (entry.children !== undefined && !_isDrill(entry)) {
+                if (entry.children.some(page => _matches(page.text)))
+                    return true;
+            } else if (_matches(entry.text ?? "")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     implicitWidth: compact ? Metrics.navRowHeight + Metrics.space12 : 220
@@ -373,7 +402,9 @@ Item {
                     id: entry
 
                     required property var modelData
+                    required property int index
                     readonly property bool isDivider: modelData.divider === true
+                    readonly property bool isHeading: modelData.heading === true
                     readonly property bool isDrill: root._isDrill(modelData)
                     readonly property bool isCategory: modelData.children !== undefined && !isDrill
                     readonly property bool open: root.compact || root._needle !== "" || root.collapsed.indexOf(modelData.text) < 0
@@ -385,7 +416,7 @@ Item {
                     readonly property Item mark: holdsCurrent ? (isCategory && open && currentPage ? currentPage : header) : isCurrent ? header : null
 
                     width: column.width
-                    visible: isDivider ? root._needle === "" : isCategory ? modelData.children.some(page => root._matches(page.text)) : root._matches(modelData.text)
+                    visible: isDivider ? root._needle === "" : isHeading ? root._partShows(root._entries, index) : isCategory ? modelData.children.some(page => root._matches(page.text)) : root._matches(modelData.text)
                     onMarkChanged: if (mark)
                         root._marked = mark
                     // The list puts its rows in position after the selection changes. The selection
@@ -408,11 +439,45 @@ Item {
                         }
                     }
 
+                    // The name of the entries below. The compact list has no space for text, so a
+                    // line shows where the part starts.
+                    Item {
+                        width: parent.width
+                        height: root.compact ? (entry.index > 0 ? Metrics.space12 : 0) : (entry.index > 0 ? Metrics.space12 : 0) + Metrics.lineCaption + Metrics.space8
+                        visible: entry.isHeading
+
+                        Rectangle {
+                            x: Metrics.padRow
+                            width: parent.width - 2 * Metrics.padRow
+                            height: Metrics.lineWidth
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: root.compact && entry.index > 0
+                            color: Theme.line
+                        }
+
+                        Text {
+                            x: Metrics.padRow
+                            width: parent.width - 2 * Metrics.padRow
+                            anchors.bottom: parent.bottom
+                            anchors.bottomMargin: Metrics.space4
+                            visible: !root.compact
+                            text: entry.isHeading ? entry.modelData.text ?? "" : ""
+                            elide: Text.ElideRight
+                            color: Theme.muted
+                            font.family: Metrics.fontUi
+                            font.pixelSize: Metrics.textCaption
+                            font.weight: Metrics.weightStrong
+
+                            Accessible.role: Accessible.Heading
+                            Accessible.name: text
+                        }
+                    }
+
                     Row {
                         id: header
 
                         // The compact list shows only pages, so the header of a category goes away.
-                        visible: !entry.isDivider && !(root.compact && entry.isCategory)
+                        visible: !entry.isDivider && !entry.isHeading && !(root.compact && entry.isCategory)
                         text: entry.modelData.text ?? ""
                         count: entry.modelData.count ?? 0
                         iconName: entry.modelData.icon ?? ""
