@@ -20,8 +20,13 @@ Item {
 
     property string text
     property bool expanded: false
+    // A row that the user can move in its list shows a handle. `moved` gives -1 for one row up
+    // and 1 for one row down. Alt and an arrow key do the same.
+    property bool movable: false
     property alias trailing: trailingSlot.data
     default property alias content: body.data
+
+    signal moved(int delta)
 
     width: parent ? parent.width : implicitWidth
     implicitWidth: Metrics.pageWidth
@@ -41,6 +46,12 @@ Item {
         width: parent.width
         height: Metrics.rowHeight
         onClicked: root.expanded = !root.expanded
+        Keys.onPressed: event => {
+            if (!root.movable || !(event.modifiers & Qt.AltModifier) || (event.key !== Qt.Key_Up && event.key !== Qt.Key_Down))
+                return;
+            root.moved(event.key === Qt.Key_Up ? -1 : 1);
+            event.accepted = true;
+        }
 
         Accessible.role: Accessible.Button
         Accessible.name: root.text
@@ -65,7 +76,7 @@ Item {
                 anchors.left: chevron.right
                 anchors.leftMargin: Metrics.space8
                 anchors.right: parent.right
-                anchors.rightMargin: trailingSlot.width + Metrics.space16
+                anchors.rightMargin: trailingSlot.width + grip.width + Metrics.space16
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.text
                 elide: Text.ElideRight
@@ -88,10 +99,53 @@ Item {
     Item {
         id: trailingSlot
 
-        anchors.right: parent.right
+        anchors.right: grip.left
         y: (Metrics.rowHeight - height) / 2
         width: childrenRect.width
         height: childrenRect.height
+    }
+
+    Item {
+        id: grip
+
+        property real _used: 0
+
+        anchors.right: parent.right
+        width: root.movable ? Metrics.iconSmall + Metrics.space8 : 0
+        height: Metrics.rowHeight
+        visible: root.movable
+
+        Icon {
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            name: "grip"
+            size: Metrics.iconSmall
+            color: gripDrag.active || gripHover.hovered ? Theme.text : Theme.muted
+        }
+
+        HoverHandler {
+            id: gripHover
+
+            cursorShape: gripDrag.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+        }
+
+        // Each row of distance moves the row one position.
+        DragHandler {
+            id: gripDrag
+
+            target: null
+            xAxis.enabled: false
+            onActiveChanged: grip._used = 0
+            onTranslationChanged: {
+                if (!active)
+                    return;
+                const steps = Math.trunc((translation.y - grip._used) / Metrics.rowHeight);
+                if (steps === 0)
+                    return;
+                grip._used += steps * Metrics.rowHeight;
+                root.moved(steps);
+            }
+        }
     }
 
     Item {

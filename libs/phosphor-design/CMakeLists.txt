@@ -58,6 +58,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/BarChip.qml
     qml/Phosphor/Design/Bars.qml
     qml/Phosphor/Design/BigSlider.qml
+    qml/Phosphor/Design/Chip.qml
     qml/Phosphor/Design/ColorButton.qml
     qml/Phosphor/Design/CurveEditor.qml
     qml/Phosphor/Design/DropZone.qml
@@ -81,6 +82,9 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/NotificationCard.qml
     qml/Phosphor/Design/PanelHeader.qml
     qml/Phosphor/Design/PanelPage.qml
+    qml/Phosphor/Design/ParamRow.qml
+    qml/Phosphor/Design/PickerStrip.qml
+    qml/Phosphor/Design/PreviewFrame.qml
     qml/Phosphor/Design/ReorderList.qml
     qml/Phosphor/Design/SearchField.qml
     qml/Phosphor/Design/Segmented.qml
@@ -92,14 +96,18 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/SnapSpring.qml
     qml/Phosphor/Design/Sparkline.qml
     qml/Phosphor/Design/Spinner.qml
+    qml/Phosphor/Design/SplitHandle.qml
     qml/Phosphor/Design/Stepper.qml
     qml/Phosphor/Design/StretchIndicator.qml
+    qml/Phosphor/Design/SummaryTree.qml
     qml/Phosphor/Design/Surface.qml
     qml/Phosphor/Design/SwatchPicker.qml
     qml/Phosphor/Design/Theme.qml
     qml/Phosphor/Design/Tile.qml
     qml/Phosphor/Design/Tint.qml
+    qml/Phosphor/Design/Toast.qml
     qml/Phosphor/Design/TrailSpring.qml
+    qml/Phosphor/Design/TriggerList.qml
     qml/Phosphor/Design/Visualizer.qml
     qml/Phosphor/Design/WindowFrame.qml
     qml/Phosphor/Design/WorkspaceStrip.qml
