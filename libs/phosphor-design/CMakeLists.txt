@@ -86,6 +86,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/PickerStrip.qml
     qml/Phosphor/Design/PreviewFrame.qml
     qml/Phosphor/Design/ReorderList.qml
+    qml/Phosphor/Design/ScreenMap.qml
     qml/Phosphor/Design/SearchField.qml
     qml/Phosphor/Design/Segmented.qml
     qml/Phosphor/Design/SettingGroup.qml
