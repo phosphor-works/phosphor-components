@@ -19,6 +19,7 @@ DropZone 1.0 DropZone.qml
 EmptyState 1.0 EmptyState.qml
 ExpandRow 1.0 ExpandRow.qml
 Fade 1.0 Fade.qml
+FindBar 1.0 FindBar.qml
 FlowSpring 1.0 FlowSpring.qml
 FocusRing 1.0 FocusRing.qml
 Icon 1.0 Icon.qml
@@ -33,6 +34,7 @@ MonthGrid 1.0 MonthGrid.qml
 NavList 1.0 NavList.qml
 NotificationCard 1.0 NotificationCard.qml
 Osd 1.0 Osd.qml
+Palette 1.0 Palette.qml
 PanelHeader 1.0 PanelHeader.qml
 PanelPage 1.0 PanelPage.qml
 ParamRow 1.0 ParamRow.qml
@@ -52,11 +54,13 @@ SnapSpring 1.0 SnapSpring.qml
 Sparkline 1.0 Sparkline.qml
 Spinner 1.0 Spinner.qml
 SplitHandle 1.0 SplitHandle.qml
+StatusMark 1.0 StatusMark.qml
 Stepper 1.0 Stepper.qml
 StretchIndicator 1.0 StretchIndicator.qml
 SummaryTree 1.0 SummaryTree.qml
 Surface 1.0 Surface.qml
 SwatchPicker 1.0 SwatchPicker.qml
+TabStrip 1.0 TabStrip.qml
 Tile 1.0 Tile.qml
 Tint 1.0 Tint.qml
 Toast 1.0 Toast.qml
@@ -64,6 +68,7 @@ TrailSpring 1.0 TrailSpring.qml
 TriggerList 1.0 TriggerList.qml
 Visualizer 1.0 Visualizer.qml
 WindowFrame 1.0 WindowFrame.qml
+WindowTab 1.0 WindowTab.qml
 WindowThumb 1.0 WindowThumb.qml
 WorkspaceStrip 1.0 WorkspaceStrip.qml
 ZoneFrame 1.0 ZoneFrame.qml
