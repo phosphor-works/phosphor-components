@@ -26,6 +26,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
   `ColorButton` has `automatic` for a color that comes from the color scheme.
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
+- `WindowFrame` gives its content the round corners of the frame. Content that fills the window does not cover the
+  corners and the line at the bottom of the frame.
 - The parts of an app with tabs and commands, in `Phosphor.Design`. `Palette` is a field with the items that match:
   the launcher of the shell and the list of commands of an app are the same surface. `FindBar` finds text in the
   content of a window. `TabStrip` puts `WindowTab` items in a row that scrolls. `StatusMark` is the state of a task.

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 import QtQuick
+import QtQuick.Effects
 
 // A window of a Phosphor app: a title bar and the content below it.
 //
@@ -118,5 +119,36 @@ Rectangle {
         width: root.width - 2 * root.border.width
         height: root.height - y - root.border.width
         clip: true
+        // `clip` cuts to a rectangle. The content of an app has square corners, so it would
+        // cover the round corners of the frame at the bottom. The mask gives the content the
+        // shape of the frame. The software renderer has no effects, so it gets no mask.
+        layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
+        layer.effect: MultiEffect {
+            maskEnabled: true
+            maskSource: bodyMask
+            maskThresholdMin: 0.5
+            maskSpreadAtMin: 1
+        }
+    }
+
+    Rectangle {
+        id: bodyMask
+
+        width: body.width
+        height: body.height
+        visible: false
+        layer.enabled: true
+        bottomLeftRadius: Math.max(0, root.radius - root.border.width)
+        bottomRightRadius: bottomLeftRadius
+        color: "black"
+    }
+
+    // The edge again, above the content. Content that fills the frame does not cover the line.
+    Rectangle {
+        anchors.fill: parent
+        radius: root.radius
+        color: "transparent"
+        border.width: root.border.width
+        border.color: root.border.color
     }
 }
