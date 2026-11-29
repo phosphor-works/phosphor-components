@@ -32,7 +32,7 @@ The module gives one appearance and one motion to each Phosphor app.
 | `FocusRing`, `StretchIndicator` | The keyboard focus ring, and the selection indicator of each list, tab bar and segmented control |
 | `ShellBody`, `Surface`, `PanelPage`, `PanelHeader` | The bar and its open panel as one shape, a shell surface that does not touch the bar, and the pages of a panel |
 | `BarChip`, `WorkspaceStrip`, `Tile`, `BigSlider`, `NotificationCard` | The controls of the bar and of the shell panels |
-| `NavList`, `ListRow`, `SettingGroup`, `SettingRow`, `Segmented`, `SwatchPicker` | The sidebar list, a list row, the settings rows and the small choice controls |
+| `NavList`, `ListRow`, `SettingGroup`, `SettingRow`, `Segmented`, `SwatchPicker` | The sidebar list with its headings and lists below a parent, a list row, the settings rows and the small choice controls |
 | `SettingSection`, `ExpandRow`, `ReorderList`, `SearchField`, `ShortcutField`, `ColorButton` | A named part of a settings page, a row that opens, a list that the user orders, and three fields |
 | `InlineMessage`, `EmptyState`, `DropZone`, `Stepper` | A message about the state of a page, a list with no items, an area that takes files and the steps of a task |
 | `CurveEditor` | The curve of an animation as a graph, with two handles for a bezier curve |

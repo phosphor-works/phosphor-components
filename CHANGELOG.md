@@ -26,6 +26,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
   `ColorButton` has `automatic` for a color that comes from the color scheme.
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
+- `NavList` has headings for a list that many apps add pages to. An entry with `heading: true` names the entries
+  below it, and it goes away when none of them shows. `currentItem` is the row of the current page, for a view that
+  scrolls the list.
+- `SettingSection` has `source`, the name of the app that adds the section to a page of a different app. The
+  heading then shows "From" and that name.
 - The `Slider` of `Phosphor.Style` shows the number of its value at the right of the track. `suffix` is the unit,
   `decimals` is the number of digits after the decimal point and `format` gives other text. Set `valueVisible` to
   false for a slider without the number.

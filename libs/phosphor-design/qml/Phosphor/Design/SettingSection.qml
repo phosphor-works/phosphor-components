@@ -7,6 +7,9 @@ import QtQuick
 // as the cards. `trailing` holds a control at the right of the heading, for example the switch
 // that turns the section on. Set `active` to false and the groups show that they have no effect.
 //
+// `source` is the name of the app that adds the section, when the page belongs to a different app.
+// The heading then shows "From" and that name, so the user knows which app has the setting.
+//
 //   SettingSection {
 //       text: "Gaps"
 //       SettingGroup {
@@ -18,6 +21,7 @@ Column {
 
     property string text
     property bool active: true
+    property string source
     property alias trailing: trailingSlot.data
     default property alias groups: body.data
 
@@ -29,14 +33,14 @@ Column {
 
     Item {
         width: parent.width
-        implicitWidth: heading.implicitWidth + trailingSlot.width + Metrics.space16 + Metrics.padCard
+        implicitWidth: heading.implicitWidth + origin.width + trailingSlot.width + 2 * Metrics.space16 + Metrics.padCard
         implicitHeight: Math.max(Metrics.lineHeading, trailingSlot.height)
 
         Text {
             id: heading
 
             anchors.left: parent.left
-            anchors.right: trailingSlot.left
+            anchors.right: origin.visible ? origin.left : trailingSlot.left
             anchors.rightMargin: Metrics.space16
             anchors.verticalCenter: parent.verticalCenter
             text: root.text
@@ -48,6 +52,21 @@ Column {
 
             Accessible.role: Accessible.Heading
             Accessible.name: text
+        }
+
+        Text {
+            id: origin
+
+            anchors.right: trailingSlot.left
+            anchors.rightMargin: trailingSlot.width > 0 ? Metrics.space16 : 0
+            anchors.verticalCenter: parent.verticalCenter
+            width: visible ? implicitWidth : 0
+            visible: root.source !== ""
+            text: qsTr("From %1").arg(root.source)
+            color: Theme.muted
+            font.family: Metrics.fontUi
+            font.pixelSize: Metrics.textLabel
+            font.weight: Metrics.weightBody
         }
 
         Item {
