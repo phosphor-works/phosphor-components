@@ -7,11 +7,81 @@ import Phosphor.Design
 
 // The fill shows the value. After a click away from the handle, the fill moves on the flow spring.
 // During a drag, the fill follows the pointer.
+//
+// The number of the value is at the right of the track, in the mono font. `suffix` is the unit, for
+// example "px". `decimals` is the number of digits after the decimal point. For other text, set
+// `format` to a function that gets the value and returns the text. Set `valueVisible` to false for a
+// slider that has its value in a different location. A vertical slider does not show the number.
 T.Slider {
     id: control
 
+    property string suffix
+    property int decimals: 0
+    property var format: null
+    property bool valueVisible: true
+
+    function _text(number) {
+        if (format)
+            return format(number);
+
+        return Number(number).toLocaleString(locale, "f", decimals);
+    }
+
+    // The width of the number and the unit, and the gap between them and the track.
+    readonly property real _readout: valueVisible && horizontal ? Math.max(low.implicitWidth, high.implicitWidth) + (unit.visible ? unit.implicitWidth + Metrics.space4 : 0) + Metrics.space12 : 0
+
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitHandleWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitHandleHeight + topPadding + bottomPadding)
+    rightInset: mirrored ? 0 : _readout
+    rightPadding: mirrored ? 0 : _readout
+    leftInset: mirrored ? _readout : 0
+    leftPadding: mirrored ? _readout : 0
+    font.family: Metrics.fontMono
+    font.pixelSize: Metrics.textBody
+    font.weight: Metrics.weightBody
+
+    // The two ends of the range. The wider one gives the width of the number, so the track keeps
+    // one width for all the values.
+    Text {
+        id: low
+
+        visible: false
+        font: control.font
+        text: control._text(control.from)
+    }
+
+    Text {
+        id: high
+
+        visible: false
+        font: control.font
+        text: control._text(control.to)
+    }
+
+    Row {
+        x: control.mirrored ? 0 : control.width - width
+        anchors.verticalCenter: parent.verticalCenter
+        visible: control.valueVisible && control.horizontal
+        spacing: Metrics.space4
+        opacity: control.enabled ? 1 : Theme.disabled
+
+        Text {
+            width: Math.max(low.implicitWidth, high.implicitWidth)
+            horizontalAlignment: Text.AlignRight
+            text: control._text(control.value)
+            color: Theme.text
+            font: control.font
+        }
+
+        Text {
+            id: unit
+
+            visible: control.suffix !== "" && !control.format
+            text: control.suffix
+            color: Theme.muted
+            font: control.font
+        }
+    }
 
     background: Rectangle {
         implicitWidth: 190

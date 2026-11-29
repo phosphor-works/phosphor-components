@@ -20,6 +20,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `SearchField`, `ShortcutField`, `ColorButton`, `InlineMessage`, `EmptyState`, `DropZone` and `Stepper`, and the
   icons `minus`, `grip`, `info` and `warning`. `Phosphor.Style` has `SpinBox`, `Dialog` and `DialogButtonBox`.
 - `SettingRow` shows a reset button when `modified` is set, and its name is muted when the row is not enabled.
+- The `Slider` of `Phosphor.Style` shows the number of its value at the right of the track. `suffix` is the unit,
+  `decimals` is the number of digits after the decimal point and `format` gives other text. Set `valueVisible` to
+  false for a slider without the number.
 - An app can embed the libraries (phosphor-libs' `PHOSPHOR_EMBED_APP`): the install then holds only the shared
   libraries that the app's programs link, in the app's own directory. Every install rule goes through the functions of
   phosphor-libs' `cmake/PhosphorSuite.cmake`.
