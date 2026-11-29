@@ -17,8 +17,11 @@ import QtQuick.Templates as T
 //   ReleaseNotes {
 //       releases: [{ version: "3.5.5", date: "2026-11-04", unseen: true,
 //                    highlights: ["New: A slider sets the opacity (#1161)"] }]
-//       onIssueActivated: number => Qt.openUrlExternally(issues + number)
+//       onIssueActivated: (number, name) => Qt.openUrlExternally(issues + number)
 //   }
+//
+// `issueActivated` gives the number of the issue and the `name` of the release, because each app
+// has its issues in a different place.
 //
 // The kind is at the left of the first highlight of that kind, so a release reads as a short
 // list for each kind. `kinds` gives the kinds and their names, in the order of the filter. The
@@ -49,7 +52,7 @@ Item {
     property bool filterVisible: true
     property bool failed: false
 
-    signal issueActivated(string number)
+    signal issueActivated(string number, string name)
 
     readonly property real _kindWidth: 76
     readonly property string _needle: query.trim().toLowerCase()
@@ -334,7 +337,7 @@ Item {
                                 implicitWidth: number.implicitWidth
                                 implicitHeight: Metrics.lineBody
                                 hoverEnabled: true
-                                onClicked: root.issueActivated(row.modelData.issue)
+                                onClicked: root.issueActivated(row.modelData.issue, release.modelData.name)
 
                                 Accessible.role: Accessible.Link
                                 Accessible.name: qsTr("Issue %1").arg(row.modelData.issue)
