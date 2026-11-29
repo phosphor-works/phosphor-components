@@ -72,6 +72,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/Icons.qml
     qml/Phosphor/Design/InlineMessage.qml
     qml/Phosphor/Design/Keycap.qml
+    qml/Phosphor/Design/LayoutCard.qml
     qml/Phosphor/Design/LayoutPreview.qml
     qml/Phosphor/Design/ListRow.qml
     qml/Phosphor/Design/Meter.qml
@@ -80,6 +81,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/Motion.qml
     qml/Phosphor/Design/NavList.qml
     qml/Phosphor/Design/NotificationCard.qml
+    qml/Phosphor/Design/Osd.qml
     qml/Phosphor/Design/PanelHeader.qml
     qml/Phosphor/Design/PanelPage.qml
     qml/Phosphor/Design/ParamRow.qml
@@ -111,7 +113,9 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/TriggerList.qml
     qml/Phosphor/Design/Visualizer.qml
     qml/Phosphor/Design/WindowFrame.qml
+    qml/Phosphor/Design/WindowThumb.qml
     qml/Phosphor/Design/WorkspaceStrip.qml
+    qml/Phosphor/Design/ZoneFrame.qml
 )
 
 phosphor_components_add_qml_module(Design

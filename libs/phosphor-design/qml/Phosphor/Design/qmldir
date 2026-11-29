@@ -25,12 +25,14 @@ Icon 1.0 Icon.qml
 IconButton 1.0 IconButton.qml
 InlineMessage 1.0 InlineMessage.qml
 Keycap 1.0 Keycap.qml
+LayoutCard 1.0 LayoutCard.qml
 LayoutPreview 1.0 LayoutPreview.qml
 ListRow 1.0 ListRow.qml
 Meter 1.0 Meter.qml
 MonthGrid 1.0 MonthGrid.qml
 NavList 1.0 NavList.qml
 NotificationCard 1.0 NotificationCard.qml
+Osd 1.0 Osd.qml
 PanelHeader 1.0 PanelHeader.qml
 PanelPage 1.0 PanelPage.qml
 ParamRow 1.0 ParamRow.qml
@@ -61,4 +63,6 @@ TrailSpring 1.0 TrailSpring.qml
 TriggerList 1.0 TriggerList.qml
 Visualizer 1.0 Visualizer.qml
 WindowFrame 1.0 WindowFrame.qml
+WindowThumb 1.0 WindowThumb.qml
 WorkspaceStrip 1.0 WorkspaceStrip.qml
+ZoneFrame 1.0 ZoneFrame.qml

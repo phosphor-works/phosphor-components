@@ -9,6 +9,11 @@ import QtQuick
 // Each window is an object with `x`, `y`, `w` and `h` from 0 to 1. `focused` and `icon` are
 // optional. Below 60 units of width, the picture shows no icons.
 //
+// The picture also shows the zones of a layout. A zone has a `label`, which is its number, and
+// `selected` gives it the accent color: the zone that gets the window. `axis` is "horizontal" or
+// "vertical" for a strip that continues past the screen. An arrow at each end then shows the
+// direction.
+//
 //   LayoutPreview { windows: [{ x: 0, y: 0, w: 0.6, h: 1, focused: true }, { x: 0.6, y: 0, w: 0.4, h: 1 }] }
 Item {
     id: root
@@ -18,6 +23,7 @@ Item {
     property real gap: width < 60 ? 1 : Metrics.space2
     property real radius: width < 60 ? 2 : Metrics.radiusInner
     property color windowColor: Theme.surface
+    property string axis
 
     implicitWidth: 160
     implicitHeight: 100
@@ -30,15 +36,20 @@ Item {
         Rectangle {
             required property var modelData
             readonly property bool focused: modelData.focused === true
+            readonly property bool selected: modelData.selected === true
 
             x: Math.round(modelData.x * root.width) + root.gap
             y: Math.round(modelData.y * root.height) + root.gap
             width: Math.round(modelData.w * root.width) - 2 * root.gap
             height: Math.round(modelData.h * root.height) - 2 * root.gap
             radius: root.radius
-            color: root.width < 60 && focused ? Theme.focus : root.windowColor
+            color: selected ? Theme.tint(Theme.accent, root.width < 60 ? 1 : 0.32) : root.width < 60 && focused ? Theme.focus : root.windowColor
             border.width: root.width < 60 ? 0 : focused ? Metrics.focusWidth : Metrics.lineWidth
-            border.color: focused ? Theme.focus : Theme.line
+            border.color: focused ? Theme.focus : selected ? Theme.accent : Theme.line
+
+            Behavior on color {
+                Tint {}
+            }
 
             Behavior on x {
                 FlowSpring {}
@@ -61,6 +72,34 @@ Item {
                 size: Metrics.iconSmall
                 color: parent.focused ? Theme.text : Theme.muted
             }
+
+            // The number of a zone. A zone that is too small shows no number.
+            Text {
+                anchors.centerIn: parent
+                visible: root.width >= 60 && (parent.modelData.label ?? "") !== "" && parent.modelData.icon === undefined && parent.width >= 16 && parent.height >= 16
+                text: parent.modelData.label ?? ""
+                color: parent.selected ? Theme.text : Theme.muted
+                font.family: Metrics.fontMono
+                font.pixelSize: Math.max(Metrics.textCaption, Math.min(Metrics.textTitle, Math.min(parent.width, parent.height) * 0.36))
+                font.weight: Metrics.weightStrong
+            }
+        }
+    }
+
+    // The arrows of a strip.
+    Repeater {
+        model: root.axis !== "" && root.width >= 60 ? 2 : 0
+
+        Icon {
+            required property int index
+            readonly property bool vertical: root.axis === "vertical"
+
+            x: vertical ? (root.width - size) / 2 : index === 0 ? -size / 2 : root.width - size / 2
+            y: vertical ? (index === 0 ? -size / 2 : root.height - size / 2) : (root.height - size) / 2
+            name: index === 0 ? "chevronLeft" : "chevronRight"
+            rotation: vertical ? 90 : 0
+            size: Metrics.iconSmall
+            color: Theme.muted
         }
     }
 }
