@@ -17,6 +17,9 @@ import QtQuick
 //       LayoutPreview { width: 220; height: 124; windows: zones }
 //   }
 //
+// Set `edge` to false when a surface pack draws the corners, the border and the glow of the
+// display. The display is then a rectangle with no radius and no line.
+//
 // `kind` is "error" for an action that the app did not do. The icon then has the danger color and
 // `text` is a message: one sentence that tells what is true. Do not set "error" for an action that
 // worked.
@@ -26,6 +29,7 @@ Rectangle {
     property string iconName
     property string text
     property string kind
+    property bool edge: true
     property alias leading: leadingSlot.data
     property alias trailing: trailingSlot.data
     default property alias picture: pictureSlot.data
@@ -35,9 +39,9 @@ Rectangle {
 
     implicitWidth: Math.max(_hasPicture ? pictureSlot.childrenRect.width + 2 * Metrics.pad : 0, row.implicitWidth + 2 * _pad)
     implicitHeight: (_hasPicture ? pictureSlot.childrenRect.height + Metrics.pad + Metrics.space10 : 0) + row.height + (_hasPicture ? Metrics.space10 : 0)
-    radius: _hasPicture ? Metrics.radiusSurface : height / 2
+    radius: !edge ? 0 : _hasPicture ? Metrics.radiusSurface : height / 2
     color: Theme.shellSurface
-    border.width: Metrics.lineWidth
+    border.width: edge ? Metrics.lineWidth : 0
     border.color: Theme.line
 
     Accessible.role: kind === "error" ? Accessible.AlertMessage : Accessible.Notification
