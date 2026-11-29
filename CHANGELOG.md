@@ -26,6 +26,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
   `ColorButton` has `automatic` for a color that comes from the color scheme.
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
+- `ReleaseNotes` in `Phosphor.Design` shows the changes of each release of an app. It reads a highlight in the form
+  of the release file, "Fixed: text (#123)", and gives the kind, the text and the issue. A release that is new for
+  the user has the badge. The view has a search and a filter for the kind of change.
 - The surfaces of window placement in `Phosphor.Design`. `Osd` is the on-screen display: an icon, a name and a value,
   with a picture above them or in the place of the icon. `LayoutCard` is one layout in a list. `ZoneFrame` is a zone
   on the screen while the user moves a window. `WindowThumb` is a window that the user selects for a zone.
