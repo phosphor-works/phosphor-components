@@ -23,13 +23,16 @@ T.AbstractButton {
     property string label
     property bool active: false
     property bool alert: false // an unread item
+    // For a bar at the left or at the right edge: the icons are in a column, and the chip shows
+    // no label.
+    property bool vertical: false
     default property alias items: row.data
 
     // The color for an item that you put inside.
     readonly property color ink: active ? Theme.accent : Theme.text
 
-    implicitWidth: row.implicitWidth + 2 * Metrics.space10
-    implicitHeight: Metrics.barHeight - Metrics.space12
+    implicitWidth: vertical ? Metrics.barHeight - Metrics.space12 : row.implicitWidth + 2 * Metrics.space10
+    implicitHeight: vertical ? column.implicitHeight + 2 * Metrics.space10 : Metrics.barHeight - Metrics.space12
     scale: down ? Metrics.pressScale : 1
 
     Accessible.name: text
@@ -41,10 +44,34 @@ T.AbstractButton {
     }
 
     contentItem: Item {
+        Column {
+            id: column
+
+            anchors.centerIn: parent
+            visible: chip.vertical
+            spacing: Metrics.iconGap
+
+            Repeater {
+                model: chip.vertical ? chip.icons : []
+
+                Icon {
+                    required property string modelData
+
+                    name: modelData
+                    color: chip.ink
+
+                    Behavior on color {
+                        Tint {}
+                    }
+                }
+            }
+        }
+
         Row {
             id: row
 
             anchors.centerIn: parent
+            visible: !chip.vertical
             spacing: Metrics.iconGap
 
             Repeater {
@@ -82,9 +109,9 @@ T.AbstractButton {
         }
 
         Badge {
-            anchors.right: row.right
+            anchors.right: chip.vertical ? column.right : row.right
             anchors.rightMargin: -Metrics.space4
-            anchors.top: row.top
+            anchors.top: chip.vertical ? column.top : row.top
             anchors.topMargin: -Metrics.space2
             shown: chip.alert
         }

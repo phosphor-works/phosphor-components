@@ -15,6 +15,8 @@ import QtQuick
 // shows: it takes the last place when its own place is not in the row. `moreRequested` asks the
 // owner to show the hidden apps, and `hidden` is the list of them.
 //
+// `vertical` puts the apps in a column, for a bar or a dock at the left or at the right edge.
+//
 //   AppStrip { model: apps.list; onActivated: index => apps.activate(index) }
 Item {
     id: root
@@ -23,6 +25,7 @@ Item {
     property real iconSize: 22
     property Component art: null
     property real spacing: Metrics.space2
+    property bool vertical: false
     property int open: -1
     // The panel of the hidden apps is open.
     property bool moreOpen: false
@@ -31,13 +34,16 @@ Item {
     signal menuRequested(int index)
     signal moreRequested
 
-    readonly property real _cell: iconSize + Math.round(iconSize * 0.64)
+    // The size of one app along the row, and the size of the row across.
+    readonly property real _cell: vertical ? iconSize + Math.round(iconSize * 0.46) : iconSize + Math.round(iconSize * 0.64)
+    readonly property real _cross: vertical ? iconSize + Math.round(iconSize * 0.64) : iconSize + Math.round(iconSize * 0.46)
     readonly property real _full: model.length * _cell + Math.max(0, model.length - 1) * spacing
+    readonly property real _room: vertical ? height : width
     // The number of apps that the row shows.
     readonly property int fit: {
-        if (width >= _full - 0.5 || model.length === 0)
+        if (_room >= _full - 0.5 || model.length === 0)
             return model.length;
-        return Math.max(1, Math.min(model.length - 1, Math.floor((width - _cell) / (_cell + spacing))));
+        return Math.max(1, Math.min(model.length - 1, Math.floor((_room - _cell) / (_cell + spacing))));
     }
     // The positions in `model` of the apps that the row shows, in their order.
     readonly property var shown: {
@@ -61,15 +67,17 @@ Item {
         return at >= 0 ? buttons.itemAt(at) : more;
     }
 
-    implicitWidth: _full
-    implicitHeight: iconSize + Math.round(iconSize * 0.46)
+    implicitWidth: vertical ? _cross : _full
+    implicitHeight: vertical ? _full : _cross
 
     Accessible.role: Accessible.ToolBar
 
-    Row {
+    Grid {
         id: row
 
-        anchors.verticalCenter: parent.verticalCenter
+        x: root.vertical ? (parent.width - width) / 2 : 0
+        y: root.vertical ? 0 : (parent.height - height) / 2
+        columns: root.vertical ? 1 : root.model.length + 1
         spacing: root.spacing
 
         Repeater {
