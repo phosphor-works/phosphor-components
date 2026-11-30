@@ -23,6 +23,12 @@ import QtQuick
 // edge when they become larger. `hoveredIndex` is the app below the pointer. Set `pointer` to show
 // the pointer at a position along the row in a still picture.
 //
+// Each of these is a setting of the user, and the row has a property for it. `names` shows the
+// name of the app below the pointer, at the side of its icon that is away from the edge.
+// `indicators` shows the dot of an app that runs. `counts` shows the number of new items: with no
+// counts, an app with new items has the badge with no number. `lively` moves the icon of an app
+// that starts to need the user. `lines` shows the lines between the groups.
+//
 //   AppStrip { model: apps.list; onActivated: index => apps.activate(index) }
 Item {
     id: root
@@ -35,6 +41,11 @@ Item {
     property string edge
     property real magnify: 1
     property real pointer: -1
+    property bool names: false
+    property bool indicators: true
+    property bool counts: true
+    property bool lively: true
+    property bool lines: true
     property int open: -1
     // The panel of the hidden apps is open.
     property bool moreOpen: false
@@ -154,7 +165,7 @@ Item {
 
         // An icon that is larger is outside the row.
         margin: root.iconSize * root.magnify
-        enabled: root.magnify > 1
+        enabled: root.magnify > 1 || root.names
     }
 
     Grid {
@@ -187,7 +198,7 @@ Item {
                 // The line between two groups of apps.
                 Rectangle {
                     anchors.centerIn: parent
-                    visible: cell.isLine
+                    visible: cell.isLine && root.lines
                     width: root.vertical ? root.iconSize * 0.7 : Metrics.lineWidth
                     height: root.vertical ? Metrics.lineWidth : root.iconSize * 0.7
                     color: Theme.line
@@ -209,8 +220,11 @@ Item {
                     launching: cell.entry.launching === true
                     progress: cell.entry.progress ?? -1
                     focused: cell.entry.focused === true
-                    attention: cell.entry.attention === true
-                    count: cell.entry.count ?? 0
+                    // With no counts, an app with new items keeps the badge and loses the number.
+                    attention: cell.entry.attention === true || (!root.counts && (cell.entry.count ?? 0) > 0)
+                    count: root.counts ? cell.entry.count ?? 0 : 0
+                    dotVisible: root.indicators
+                    lively: root.lively
                     active: cell.modelData === root.open
                     onClicked: root.activated(cell.modelData)
                     onMenuRequested: root.menuRequested(cell.modelData)
@@ -236,6 +250,37 @@ Item {
             attention: root.hidden.some(app => app.attention === true)
             active: root.moreOpen
             onClicked: root.moreRequested()
+        }
+    }
+
+    // The name of the app below the pointer, at the side of its icon that is away from the edge.
+    Rectangle {
+        id: nameTag
+
+        readonly property Item cell: root.names && root.hoveredIndex >= 0 && root.open < 0 && !root.moreOpen && buttons.count > 0 ? buttons.itemAt(root.shown.indexOf(root.hoveredIndex)) : null
+        readonly property real centerX: cell ? row.x + cell.x + cell.width / 2 : 0
+        readonly property real centerY: cell ? row.y + cell.y + cell.height / 2 : 0
+        readonly property real reach: (cell ? (root.vertical ? cell.width : cell.height) / 2 : 0) + Metrics.space8
+
+        visible: cell !== null
+        x: root.vertical ? (root.edge === "right" ? centerX - reach - width : centerX + reach) : centerX - width / 2
+        y: root.vertical ? centerY - height / 2 : (root.edge === "bottom" ? centerY - reach - height : centerY + reach)
+        width: nameText.implicitWidth + 2 * Metrics.space10
+        height: Metrics.controlHeight - Metrics.space4
+        radius: height / 2
+        color: Theme.shellSurface
+        border.width: Metrics.lineWidth
+        border.color: Theme.line
+
+        Text {
+            id: nameText
+
+            anchors.centerIn: parent
+            text: root.hoveredIndex >= 0 ? (root.model[root.hoveredIndex] ?? ({})).name ?? "" : ""
+            color: Theme.text
+            font.family: Metrics.fontUi
+            font.pixelSize: Metrics.textLabel
+            font.weight: Metrics.weightStrong
         }
     }
 }
