@@ -76,10 +76,13 @@ Item {
                 _h = 0;
                 _jump = false;
             }
-            const least = bar.x + _edge;
-            const most = bar.x + bar.width - _edge - contentWidth;
+            // A drawer that is attached stays between the ends of the bar, so that the fillets fit.
+            // A drawer that is not attached can be wider than the bar. It stays in the item.
+            const least = fused ? bar.x + _edge : Metrics.pad;
+            const most = fused ? bar.x + bar.width - _edge - contentWidth : width - Metrics.pad - contentWidth;
+            const centered = at.x + source.width / 2 - contentWidth / 2;
             _w = contentWidth;
-            _x = Math.max(least, Math.min(most, at.x + source.width / 2 - contentWidth / 2));
+            _x = most < least ? (width - contentWidth) / 2 : Math.max(least, Math.min(most, centered));
             _h = contentHeight;
         } else {
             _x = at.x;

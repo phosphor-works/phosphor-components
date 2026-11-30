@@ -6,6 +6,8 @@ singleton Theme 1.0 Theme.qml
 singleton Metrics 1.0 Metrics.qml
 singleton Motion 1.0 Motion.qml
 singleton Icons 1.0 Icons.qml
+AppButton 1.0 AppButton.qml
+AppStrip 1.0 AppStrip.qml
 Artwork 1.0 Artwork.qml
 Avatar 1.0 Avatar.qml
 Badge 1.0 Badge.qml
@@ -15,6 +17,7 @@ BigSlider 1.0 BigSlider.qml
 Chip 1.0 Chip.qml
 ColorButton 1.0 ColorButton.qml
 CurveEditor 1.0 CurveEditor.qml
+Dock 1.0 Dock.qml
 DropZone 1.0 DropZone.qml
 EmptyState 1.0 EmptyState.qml
 ExpandRow 1.0 ExpandRow.qml
