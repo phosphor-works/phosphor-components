@@ -22,8 +22,9 @@ import QtQuick.Shapes
 //       QuickSettings { id: panel }
 //   }
 //
-// `edge` is the edge of the screen that has the bar: "top" or "bottom". At the bottom edge, the
-// drawer opens above the bar, and its content is next to the bar.
+// `edge` is the edge of the screen that has the bar: "top", "bottom", "left" or "right". The drawer
+// opens away from that edge, and the side of its content that is next to the bar shows first. At
+// the left and at the right edge, the bar is vertical: put its controls in a column.
 //
 // The edge has the spectrum. No other item in the shell has it. The edge becomes bright when the
 // shell body changes shape, and the glow fades in `Motion.glowFade`.
@@ -32,7 +33,7 @@ Item {
 
     // ── The bar ─────────────────────────────────────────────────────────────
     property string edge: "top"
-    property rect bar: edge === "bottom" ? Qt.rect(12, height - 10 - Metrics.barHeight, width - 24, Metrics.barHeight) : Qt.rect(12, 10, width - 24, Metrics.barHeight)
+    property rect bar: edge === "bottom" ? Qt.rect(12, height - 10 - Metrics.barHeight, width - 24, Metrics.barHeight) : edge === "left" ? Qt.rect(10, 12, Metrics.barHeight, height - 24) : edge === "right" ? Qt.rect(width - 10 - Metrics.barHeight, 12, Metrics.barHeight, height - 24) : Qt.rect(12, 10, width - 24, Metrics.barHeight)
     property alias barContent: barHost.data
 
     // ── The drawer ──────────────────────────────────────────────────────────
@@ -49,6 +50,14 @@ Item {
 
     readonly property real drawerHeight: Math.max(0, _h)
     readonly property bool _up: edge === "bottom"
+    readonly property bool _vertical: edge === "left" || edge === "right"
+    readonly property bool _far: edge === "right"
+    // The outline is the outline of a bar at the top edge. For a vertical bar, the outline has x
+    // and y in the opposite places, and the shapes turn it. `_bar` is the bar in that space.
+    readonly property rect _bar: _vertical ? Qt.rect(bar.y, bar.x, bar.height, bar.width) : bar
+    // The size of the content along the bar, and away from the bar.
+    readonly property real _along: _vertical ? contentHeight : contentWidth
+    readonly property real _depth: _vertical ? contentWidth : contentHeight
     readonly property real _edge: 30 // a drawer keeps this far from the bar's ends, so both fillets fit
     property real _x: 0
     property real _w: 0
@@ -65,28 +74,31 @@ Item {
     function _sync() {
         if (!source)
             return;
-        const at = root.mapFromItem(source, 0, 0);
+        const point = root.mapFromItem(source, 0, 0);
+        const at = _vertical ? point.y : point.x;
+        const size = _vertical ? source.height : source.width;
         if (open) {
             // A drawer that opens from the closed state starts at the source. There is no earlier
             // position to move from.
             if (_h < 0.5) {
                 _jump = true;
-                _x = at.x;
-                _w = source.width;
+                _x = at;
+                _w = size;
                 _h = 0;
                 _jump = false;
             }
             // A drawer that is attached stays between the ends of the bar, so that the fillets fit.
-            // A drawer that is not attached can be wider than the bar. It stays in the item.
-            const least = fused ? bar.x + _edge : Metrics.pad;
-            const most = fused ? bar.x + bar.width - _edge - contentWidth : width - Metrics.pad - contentWidth;
-            const centered = at.x + source.width / 2 - contentWidth / 2;
-            _w = contentWidth;
-            _x = most < least ? (width - contentWidth) / 2 : Math.max(least, Math.min(most, centered));
-            _h = contentHeight;
+            // A drawer that is not attached can be longer than the bar. It stays in the item.
+            const room = _vertical ? height : width;
+            const least = fused ? _bar.x + _edge : Metrics.pad;
+            const most = fused ? _bar.x + _bar.width - _edge - _along : room - Metrics.pad - _along;
+            const centered = at + size / 2 - _along / 2;
+            _w = _along;
+            _x = most < least ? (room - _along) / 2 : Math.max(least, Math.min(most, centered));
+            _h = _depth;
         } else {
-            _x = at.x;
-            _w = source.width;
+            _x = at;
+            _w = size;
             _h = 0;
         }
     }
@@ -97,9 +109,9 @@ Item {
     function _path(inset: real): string {
         const arc = (r, sweep, x, y) => r > 0.05 ? `A${r} ${r} 0 0 ${sweep} ${x} ${y}` : `L${x} ${y}`;
         const convex = r => Math.max(0, r - inset);
-        const outerL = bar.x, outerR = bar.x + bar.width, outerB = bar.y + bar.height;
-        const L = outerL + inset, T = bar.y + inset, R = outerR - inset, B = outerB - inset;
-        const barRadius = Math.min(Metrics.corners, bar.height / 2);
+        const outerL = _bar.x, outerR = _bar.x + _bar.width, outerB = _bar.y + _bar.height;
+        const L = outerL + inset, T = _bar.y + inset, R = outerR - inset, B = outerB - inset;
+        const barRadius = Math.min(Metrics.corners, _bar.height / 2);
         const r = convex(barRadius);
         const dh = Math.max(0, _h), dw = Math.max(0, _w);
         const big = Metrics.radiusSurface;
@@ -184,13 +196,25 @@ Item {
     Shape {
         id: halo
 
-        anchors.fill: parent
+        // The shape has the size of the item in the space of the outline.
+        width: root._vertical ? root.height : root.width
+        height: root._vertical ? root.width : root.height
         // The outline is the outline of a bar at the top. A mirror about the middle of the bar
-        // puts the drawer above the bar.
-        transform: Scale {
-            yScale: root._up ? -1 : 1
-            origin.y: root.bar.y + root.bar.height / 2
-        }
+        // puts the drawer above the bar. For a vertical bar, the matrix puts x and y in the
+        // opposite places, and a second mirror puts the drawer at the left of a bar at the right.
+        transform: [
+            Scale {
+                yScale: root._up ? -1 : 1
+                origin.y: root._bar.y + root._bar.height / 2
+            },
+            Matrix4x4 {
+                matrix: root._vertical ? Qt.matrix4x4(0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) : Qt.matrix4x4()
+            },
+            Scale {
+                xScale: root._far ? -1 : 1
+                origin.x: root.bar.x + root.bar.width / 2
+            }
+        ]
         visible: Theme.glow && root.energy > 0.01
         opacity: root.energy * 0.75
         layer.enabled: visible
@@ -204,8 +228,8 @@ Item {
         ShapePath {
             strokeColor: "transparent"
             fillGradient: LinearGradient {
-                x1: root.bar.x
-                x2: root.bar.x + root.bar.width
+                x1: root._bar.x
+                x2: root._bar.x + root._bar.width
                 y1: 0
                 y2: 0
 
@@ -234,12 +258,22 @@ Item {
     }
 
     Shape {
-        anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
-        transform: Scale {
-            yScale: root._up ? -1 : 1
-            origin.y: root.bar.y + root.bar.height / 2
-        }
+        width: root._vertical ? root.height : root.width
+        height: root._vertical ? root.width : root.height
+        transform: [
+            Scale {
+                yScale: root._up ? -1 : 1
+                origin.y: root._bar.y + root._bar.height / 2
+            },
+            Matrix4x4 {
+                matrix: root._vertical ? Qt.matrix4x4(0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) : Qt.matrix4x4()
+            },
+            Scale {
+                xScale: root._far ? -1 : 1
+                origin.x: root.bar.x + root.bar.width / 2
+            }
+        ]
 
         ShapePath {
             strokeColor: "transparent"
@@ -260,8 +294,8 @@ Item {
             strokeColor: "transparent"
             fillRule: ShapePath.OddEvenFill
             fillGradient: LinearGradient {
-                x1: root.bar.x
-                x2: root.bar.x + root.bar.width
+                x1: root._bar.x
+                x2: root._bar.x + root._bar.width
                 y1: 0
                 y2: 0
 
@@ -301,10 +335,12 @@ Item {
     // The drawer shows its content through this item. The content keeps its full width and stays
     // centered while this item changes shape.
     Item {
-        x: root._x
-        y: root._up ? root.bar.y - (root.fused ? 0 : Metrics.surfaceGap) - height : root.bar.y + root.bar.height + (root.fused ? 0 : Metrics.surfaceGap)
-        width: Math.max(0, root._w)
-        height: Math.max(0, root._h)
+        readonly property real gap: root.fused ? 0 : Metrics.surfaceGap
+
+        x: !root._vertical ? root._x : root._far ? root.bar.x - gap - width : root.bar.x + root.bar.width + gap
+        y: root._vertical ? root._x : root._up ? root.bar.y - gap - height : root.bar.y + root.bar.height + gap
+        width: Math.max(0, root._vertical ? root._h : root._w)
+        height: Math.max(0, root._vertical ? root._w : root._h)
         clip: true
         // A closed drawer has no content: the content takes no key and draws nothing.
         visible: root._h > 0.5
@@ -312,9 +348,10 @@ Item {
         Item {
             id: host
 
-            x: (parent.width - width) / 2
-            // The side of the content that is next to the bar shows first.
-            y: root._up ? parent.height - height : 0
+            // The content is in the center along the bar. The side of the content that is next to
+            // the bar shows first.
+            x: !root._vertical ? (parent.width - width) / 2 : root._far ? parent.width - width : 0
+            y: root._vertical ? (parent.height - height) / 2 : root._up ? parent.height - height : 0
             width: root.contentWidth
             height: root.contentHeight
         }
