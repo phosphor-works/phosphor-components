@@ -32,7 +32,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   line between them, larger icons near the pointer, and the name of the app below the pointer. A panel opens from an
   app as one shape with the dock. An app shows that it starts, the level of its task and the number of its new items.
 - The marks of the apps are settings of the user. `AppStrip` and `Dock` have `names` (the name of the app below the
-  pointer, also for the row of the bar), `indicators`, `counts`, `lively` and `lines`.
+  pointer, also for the row of the bar), `indicators`, `focusPill`, `badges`, `counts`, `lively` and `lines`.
 - `ShellBody` has `edge` for a bar at each edge of the screen: "top", "bottom", "left" or "right". The drawer opens
   away from that edge. `BarChip` and `AppStrip` have `vertical` for a bar at the left or at the right edge, and `Dock`
   has the four edges and `hidden`.

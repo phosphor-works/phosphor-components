@@ -25,7 +25,9 @@ import QtQuick
 //
 // Each of these is a setting of the user, and the row has a property for it. `names` shows the
 // name of the app below the pointer, at the side of its icon that is away from the edge.
-// `indicators` shows the dot of an app that runs. `counts` shows the number of new items: with no
+// `indicators` shows the dot of an app that runs. `focusPill` shows the pill of the app that has
+// the focus. `badges` shows the badge of an app that needs the user, and the badge of the button
+// for the apps that do not fit. `counts` shows the number of new items: with no
 // counts, an app with new items has the badge with no number. `lively` moves the icon of an app
 // that starts to need the user. `lines` shows the lines between the groups.
 //
@@ -43,6 +45,8 @@ Item {
     property real pointer: -1
     property bool names: false
     property bool indicators: true
+    property bool focusPill: true
+    property bool badges: true
     property bool counts: true
     property bool lively: true
     property bool lines: true
@@ -224,6 +228,8 @@ Item {
                     attention: cell.entry.attention === true || (!root.counts && (cell.entry.count ?? 0) > 0)
                     count: root.counts ? cell.entry.count ?? 0 : 0
                     dotVisible: root.indicators
+                    pillVisible: root.focusPill
+                    badgeVisible: root.badges
                     lively: root.lively
                     active: cell.modelData === root.open
                     onClicked: root.activated(cell.modelData)
@@ -248,6 +254,8 @@ Item {
             iconName: "more"
             running: false
             attention: root.hidden.some(app => app.attention === true)
+            badgeVisible: root.badges
+            lively: root.lively
             active: root.moreOpen
             onClicked: root.moreRequested()
         }
