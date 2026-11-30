@@ -4,13 +4,23 @@
 import QtQuick
 import QtQuick.Templates as T
 
-// A color that the user can change. The button shows the color and its value. A press asks the app
-// for its color picker. `text` is the name for a screen reader.
+// A color that the user can change. The button shows the color and its value. A press opens the
+// color picker next to the button, and `edited` tells the app each change. `alpha` lets the user
+// change how much of the color is opaque. `text` is the name for a screen reader.
+//
+// Set `picker` to false for an app that has a picker of its own. A press then only sends `clicked`.
+//
+//   ColorButton { text: "Border"; color: zone.border; onEdited: zone.border = color }
 T.Button {
     id: control
 
     property color color: Theme.accent
     property bool showValue: true
+    property bool picker: true
+    property bool alpha: true
+    readonly property alias open: popup.opened
+
+    signal edited
     // The color comes from the color scheme and not from the user. The button then shows the word
     // and not the value.
     property bool automatic: false
@@ -22,6 +32,8 @@ T.Button {
     leftPadding: Metrics.space6
     rightPadding: showValue ? Metrics.padControl : Metrics.space6
     scale: down ? Metrics.pressScale : 1
+    onClicked: if (picker && !automatic)
+        popup.open()
 
     Accessible.name: text
     Accessible.description: automatic ? qsTr("Automatic") : _value
@@ -69,5 +81,26 @@ T.Button {
             target: control
             around: parent.radius
         }
+    }
+
+    // The picker, below the button. It closes with Escape and with a press outside it.
+    T.Popup {
+        id: popup
+
+        y: control.height + Metrics.space6
+        padding: 0
+        // The picker takes the keys, so that Escape closes it.
+        focus: true
+        background: null
+
+        contentItem: ColorPicker {
+            alpha: control.alpha
+            onEdited: {
+                control.color = color;
+                control.edited();
+            }
+        }
+
+        onAboutToShow: contentItem.color = control.color
     }
 }

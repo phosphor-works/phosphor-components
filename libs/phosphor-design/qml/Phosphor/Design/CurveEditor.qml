@@ -166,6 +166,7 @@ Item {
             readonly property real value: index === 0 ? root.y1 : root.y2
             readonly property bool visualFocus: activeFocus && _keyboard
             property bool _keyboard: false
+            property bool _pointer: false
 
             x: root._px(time) - width / 2
             y: root._py(value) - height / 2
@@ -195,12 +196,9 @@ Item {
                 root._move(handle.index, handle.time + dx, handle.value + dy);
                 event.accepted = true;
             }
-            onActiveFocusChanged: {
-                if (activeFocus && (focusReason === Qt.TabFocusReason || focusReason === Qt.BacktabFocusReason))
-                    _keyboard = true;
-                else if (!activeFocus)
-                    _keyboard = false;
-            }
+            // An item does not know why it has the focus. A press sets `_pointer` first, so the
+            // focus with no press is the focus of the keyboard.
+            onActiveFocusChanged: _keyboard = activeFocus && !_pointer
 
             Rectangle {
                 anchors.centerIn: parent
@@ -241,8 +239,10 @@ Item {
                 }
                 onActiveChanged: {
                     if (active) {
+                        handle._pointer = true;
                         handle._keyboard = false;
-                        handle.forceActiveFocus(Qt.MouseFocusReason);
+                        handle.forceActiveFocus();
+                        handle._pointer = false;
                     }
                 }
             }
