@@ -28,8 +28,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
 - The apps of the shell in `Phosphor.Design`. `AppButton` is one app: a dot for an app that runs, the pill for the app
   that has the focus and the badge for an app that needs the user. `AppStrip` is the row of apps for the bar, and it
-  puts the apps that do not fit behind one button. `Dock` is the same row on a surface of its own. A panel opens from
-  an app as one shape with the dock, as a panel of the bar does.
+  puts the apps that do not fit behind one button. `Dock` is the same row on a surface of its own. It has groups with a
+  line between them, larger icons near the pointer, and the name of the app below the pointer. A panel opens from an
+  app as one shape with the dock. An app shows that it starts, the level of its task and the number of its new items.
 - `ShellBody` has `edge` for a bar at each edge of the screen: "top", "bottom", "left" or "right". The drawer opens
   away from that edge. `BarChip` and `AppStrip` have `vertical` for a bar at the left or at the right edge, and `Dock`
   has the four edges and `hidden`.
