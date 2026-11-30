@@ -37,6 +37,8 @@ T.AbstractButton {
     signal menuRequested
 
     readonly property bool _hasImage: source.toString() !== "" && art === null
+    // Each icon is at the same height, with the place of the dot below it. An app that does not
+    // run keeps that place empty, so the icons of a row are in one line.
     readonly property real _lift: Math.round(size * 0.1)
 
     implicitWidth: size + Math.round(size * 0.64)
@@ -73,7 +75,7 @@ T.AbstractButton {
 
         Image {
             anchors.centerIn: parent
-            anchors.verticalCenterOffset: root.running ? -root._lift : 0
+            anchors.verticalCenterOffset: -root._lift
             visible: root._hasImage
             width: root.size
             height: root.size
@@ -88,7 +90,7 @@ T.AbstractButton {
 
         Icon {
             anchors.centerIn: parent
-            anchors.verticalCenterOffset: root.running ? -root._lift : 0
+            anchors.verticalCenterOffset: -root._lift
             visible: !root._hasImage && root.art === null && root.iconName !== ""
             name: root.iconName
             size: Math.round(root.size * 0.82)
@@ -99,7 +101,7 @@ T.AbstractButton {
             readonly property var app: root.app
 
             anchors.centerIn: parent
-            anchors.verticalCenterOffset: root.running ? -root._lift : 0
+            anchors.verticalCenterOffset: -root._lift
             width: root.size
             height: root.size
             active: root.art !== null
