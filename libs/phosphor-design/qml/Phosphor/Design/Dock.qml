@@ -11,8 +11,8 @@ import QtQuick
 //
 // The icons near the pointer become larger, up to `magnify`, and the dock becomes longer with
 // them. The name of the app below the pointer shows next to its icon. A dock shows no other text.
-// These and the marks of an app are settings of the user: see `names`, `indicators`, `counts`,
-// `lively` and `lines` of AppStrip. A `magnify` of 1 makes no icon larger.
+// These and the marks of an app are settings of the user: see `names`, `indicators`, `focusPill`,
+// `badges`, `counts`, `lively` and `lines` of AppStrip. A `magnify` of 1 makes no icon larger.
 //
 // The dock is a shell body with a short bar, so a panel opens from an app as it opens from a chip
 // of the bar: the dock and the panel are one shape. When the panel is longer than the dock, the
@@ -39,6 +39,8 @@ Item {
     property real magnify: 1.4
     property bool names: true
     property bool indicators: true
+    property bool focusPill: true
+    property bool badges: true
     property bool counts: true
     property bool lively: true
     property bool lines: true
@@ -119,6 +121,8 @@ Item {
             pointer: root.pointer
             names: root.names && !root.hidden
             indicators: root.indicators
+            focusPill: root.focusPill
+            badges: root.badges
             counts: root.counts
             lively: root.lively
             lines: root.lines

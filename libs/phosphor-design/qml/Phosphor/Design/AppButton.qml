@@ -21,8 +21,10 @@ import QtQuick.Templates as T
 //
 // `zoom` makes the icon larger. The dock sets it for the apps near the pointer.
 //
-// The user can turn two of the marks off. `dotVisible` is the dot of an app that runs. `lively`
-// is the move of the icon when the app starts to need the user.
+// The user can turn each mark off. `dotVisible` is the dot of an app that runs. `pillVisible` is
+// the pill of the app that has the focus: with no pill, the dot of that app keeps the accent
+// color. `badgeVisible` is the badge of an app that needs the user. `lively` is the move of the
+// icon when the app starts to need the user.
 //
 //   AppButton { text: "Files"; source: icons.url("files"); running: true; onClicked: apps.activate(0) }
 T.AbstractButton {
@@ -44,6 +46,8 @@ T.AbstractButton {
     property int count: 0
     property bool active: false
     property bool dotVisible: true
+    property bool pillVisible: true
+    property bool badgeVisible: true
     property bool lively: true
 
     // The menu of the app: a press of the right button, or a long press.
@@ -54,36 +58,43 @@ T.AbstractButton {
     // Each icon is at the same height, with the place of the dot below it. An app that does not
     // run keeps that place empty, so the icons of a row are in one line.
     readonly property real _lift: Math.round(size * 0.1)
-    // The icon moves up one time when the app starts to need the user.
+    // The icon moves up one time when the app starts to need the user. An app that needs the user
+    // when the row first shows does not move.
     property real _hop: 0
+    property bool _ready: false
 
     implicitWidth: _size + Math.round(size * 0.64)
     implicitHeight: _size + Math.round(size * 0.46)
     hoverEnabled: true
     onPressAndHold: menuRequested()
-    onAttentionChanged: if (attention && lively) {
-        _hop = -Math.round(size * 0.3);
-        hopBack.restart();
-    }
+    onAttentionChanged: if (attention && lively && _ready)
+        hop.restart()
+    Component.onCompleted: _ready = true
 
     Accessible.role: Accessible.Button
     Accessible.name: text
     Accessible.description: focused ? qsTr("Has the focus") : launching ? qsTr("Starts") : running ? qsTr("Runs") : ""
 
-    Behavior on _hop {
-        SnapSpring {}
-    }
+    // Up and then down again. The two steps are one animation, so the icon always comes back.
+    SequentialAnimation {
+        id: hop
 
-    Timer {
-        id: hopBack
+        SnapSpring {
+            target: root
+            property: "_hop"
+            to: -Math.round(root.size * 0.3)
+        }
 
-        interval: 160
-        onTriggered: root._hop = 0
+        SnapSpring {
+            target: root
+            property: "_hop"
+            to: 0
+        }
     }
 
     background: Rectangle {
         radius: Math.min(height / 2, Metrics.radiusControl + root.size * 0.2)
-        color: root.focused || root.active ? Theme.selected : root.hovered ? Theme.hover : "transparent"
+        color: (root.focused && root.pillVisible) || root.active ? Theme.selected : root.hovered ? Theme.hover : "transparent"
 
         Behavior on color {
             Tint {}
@@ -200,7 +211,7 @@ T.AbstractButton {
             anchors.rightMargin: -Math.round(root.size * 0.16)
             anchors.top: face.top
             anchors.topMargin: -Math.round(root.size * 0.1)
-            visible: root.attention || root.count > 0
+            visible: root.badgeVisible && (root.attention || root.count > 0)
             count: root.count
         }
     }
