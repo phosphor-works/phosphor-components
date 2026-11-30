@@ -11,6 +11,8 @@ import QtQuick
 //
 // The icons near the pointer become larger, up to `magnify`, and the dock becomes longer with
 // them. The name of the app below the pointer shows next to its icon. A dock shows no other text.
+// These and the marks of an app are settings of the user: see `names`, `indicators`, `counts`,
+// `lively` and `lines` of AppStrip. A `magnify` of 1 makes no icon larger.
 //
 // The dock is a shell body with a short bar, so a panel opens from an app as it opens from a chip
 // of the bar: the dock and the panel are one shape. When the panel is longer than the dock, the
@@ -35,6 +37,11 @@ Item {
     property Component art: null
     property string edge: "bottom"
     property real magnify: 1.4
+    property bool names: true
+    property bool indicators: true
+    property bool counts: true
+    property bool lively: true
+    property bool lines: true
     // The position of the pointer along the dock, for a still picture. See AppStrip.
     property real pointer: -1
     // The app whose panel is open, by its position. A value below 0 opens no panel.
@@ -67,7 +74,6 @@ Item {
     readonly property real _margin: Metrics.space10
     // The distance that takes the dock out of the screen.
     property real _away: hidden ? _thickness + 2 * _margin : 0
-    readonly property Item _hovered: strip.hoveredIndex >= 0 && !_open ? strip.itemAt(strip.hoveredIndex) : null
 
     implicitWidth: _vertical ? _thickness + 2 * _margin : strip.implicitWidth + 2 * _pad + 2 * Metrics.pad
     implicitHeight: _vertical ? strip.implicitHeight + 2 * _pad + 2 * Metrics.pad : _thickness + 2 * _margin
@@ -111,47 +117,16 @@ Item {
             spacing: Metrics.space4
             magnify: root._open ? 1 : root.magnify
             pointer: root.pointer
+            names: root.names && !root.hidden
+            indicators: root.indicators
+            counts: root.counts
+            lively: root.lively
+            lines: root.lines
             open: root.open
             moreOpen: root.moreOpen
             onActivated: index => root.activated(index)
             onMenuRequested: index => root.menuRequested(index)
             onMoreRequested: root.moreRequested()
-        }
-    }
-
-    // The name of the app below the pointer, at the side of its icon that is away from the edge.
-    Rectangle {
-        id: label
-
-        readonly property point at: {
-            const item = root._hovered;
-            if (!item)
-                return Qt.point(0, 0);
-            // The position changes with the size of the icons, so the binding reads it.
-            const depends = [item.x, item.y, item.width, item.height, strip.extent, strip.origin, strip.x, strip.y, body.bar];
-            return root.mapFromItem(item, item.width / 2, item.height / 2);
-        }
-        readonly property real reach: (root._hovered ? (root._vertical ? root._hovered.width : root._hovered.height) / 2 : 0) + Metrics.space8
-
-        visible: root._hovered !== null && !root.hidden
-        x: root._vertical ? (root.edge === "left" ? at.x + reach : at.x - reach - width) : Math.max(Metrics.space4, Math.min(root.width - width - Metrics.space4, at.x - width / 2))
-        y: root._vertical ? at.y - height / 2 : (root.edge === "bottom" ? at.y - reach - height : at.y + reach)
-        width: name.implicitWidth + 2 * Metrics.space10
-        height: Metrics.controlHeight - Metrics.space4
-        radius: height / 2
-        color: Theme.shellSurface
-        border.width: Metrics.lineWidth
-        border.color: Theme.line
-
-        Text {
-            id: name
-
-            anchors.centerIn: parent
-            text: strip.hoveredIndex >= 0 ? (root.model[strip.hoveredIndex] ?? ({})).name ?? "" : ""
-            color: Theme.text
-            font.family: Metrics.fontUi
-            font.pixelSize: Metrics.textLabel
-            font.weight: Metrics.weightStrong
         }
     }
 }

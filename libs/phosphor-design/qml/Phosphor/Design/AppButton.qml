@@ -21,6 +21,9 @@ import QtQuick.Templates as T
 //
 // `zoom` makes the icon larger. The dock sets it for the apps near the pointer.
 //
+// The user can turn two of the marks off. `dotVisible` is the dot of an app that runs. `lively`
+// is the move of the icon when the app starts to need the user.
+//
 //   AppButton { text: "Files"; source: icons.url("files"); running: true; onClicked: apps.activate(0) }
 T.AbstractButton {
     id: root
@@ -40,6 +43,8 @@ T.AbstractButton {
     property bool attention: false
     property int count: 0
     property bool active: false
+    property bool dotVisible: true
+    property bool lively: true
 
     // The menu of the app: a press of the right button, or a long press.
     signal menuRequested
@@ -56,7 +61,7 @@ T.AbstractButton {
     implicitHeight: _size + Math.round(size * 0.46)
     hoverEnabled: true
     onPressAndHold: menuRequested()
-    onAttentionChanged: if (attention) {
+    onAttentionChanged: if (attention && lively) {
         _hop = -Math.round(size * 0.3);
         hopBack.restart();
     }
@@ -145,7 +150,7 @@ T.AbstractButton {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: Math.max(1, Math.round(root.size * 0.06))
-            visible: (root.running || root.launching) && root.progress < 0
+            visible: root.dotVisible && (root.running || root.launching) && root.progress < 0
             width: Math.round(root.size * (root.windows > 1 && root.running ? 0.46 : 0.18))
             height: Math.max(3, Math.round(root.size * 0.12))
             radius: height / 2
