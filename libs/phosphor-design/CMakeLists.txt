@@ -94,6 +94,7 @@ set(_phosphor_design_qml
     qml/Phosphor/Design/PreviewFrame.qml
     qml/Phosphor/Design/ReleaseNotes.qml
     qml/Phosphor/Design/ReorderList.qml
+    qml/Phosphor/Design/ResizeHandles.qml
     qml/Phosphor/Design/ScreenMap.qml
     qml/Phosphor/Design/SearchField.qml
     qml/Phosphor/Design/Segmented.qml

@@ -45,6 +45,7 @@ PickerStrip 1.0 PickerStrip.qml
 PreviewFrame 1.0 PreviewFrame.qml
 ReleaseNotes 1.0 ReleaseNotes.qml
 ReorderList 1.0 ReorderList.qml
+ResizeHandles 1.0 ResizeHandles.qml
 ScreenMap 1.0 ScreenMap.qml
 SearchField 1.0 SearchField.qml
 Segmented 1.0 Segmented.qml

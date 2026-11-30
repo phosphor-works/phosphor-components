@@ -26,6 +26,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
   `ColorButton` has `automatic` for a color that comes from the color scheme.
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
+- `ResizeHandles` in `Phosphor.Design` are the handles of an item that the user makes larger or smaller, for an editor
+  of zones. The icon set has `redo`, `grid`, `magnet` and `expand`.
 - The apps of the shell in `Phosphor.Design`. `AppButton` is one app: a dot for an app that runs, the pill for the app
   that has the focus and the badge for an app that needs the user. `AppStrip` is the row of apps for the bar, and it
   puts the apps that do not fit behind one button. `Dock` is the same row on a surface of its own. It has groups with a
