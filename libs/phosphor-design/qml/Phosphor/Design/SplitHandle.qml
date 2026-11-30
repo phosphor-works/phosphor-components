@@ -40,12 +40,8 @@ Item {
         nudged(event.key === back ? -1 : 1);
         event.accepted = true;
     }
-    onActiveFocusChanged: {
-        if (activeFocus && (focusReason === Qt.TabFocusReason || focusReason === Qt.BacktabFocusReason))
-            _keyboard = true;
-        else if (!activeFocus)
-            _keyboard = false;
-    }
+    // The handle gets the focus only from the keyboard: a press does not give it the focus.
+    onActiveFocusChanged: _keyboard = activeFocus
 
     Rectangle {
         anchors.fill: parent

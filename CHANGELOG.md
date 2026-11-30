@@ -26,6 +26,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
   `ColorButton` has `automatic` for a color that comes from the color scheme.
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
+- `ColorPicker` in `Phosphor.Design` is the color picker of the apps: a field for saturation and brightness, a bar for
+  the hue, a bar for the alpha, the value as text and the brand colors. `ColorButton` opens it next to the button and
+  sends `edited`. Set `picker` to false for an app that has a picker of its own.
+- The handle of `SplitHandle` and the handles of `CurveEditor` show the focus ring when the keyboard gives them the
+  focus. They read a property that an item does not have, so the ring showed only after an arrow key.
 - `ResizeHandles` in `Phosphor.Design` are the handles of an item that the user makes larger or smaller, for an editor
   of zones. The icon set has `redo`, `grid`, `magnet` and `expand`.
 - The apps of the shell in `Phosphor.Design`. `AppButton` is one app: a dot for an app that runs, the pill for the app

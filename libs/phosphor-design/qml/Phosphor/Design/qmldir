@@ -16,6 +16,7 @@ Bars 1.0 Bars.qml
 BigSlider 1.0 BigSlider.qml
 Chip 1.0 Chip.qml
 ColorButton 1.0 ColorButton.qml
+ColorPicker 1.0 ColorPicker.qml
 CurveEditor 1.0 CurveEditor.qml
 Dock 1.0 Dock.qml
 DropZone 1.0 DropZone.qml
