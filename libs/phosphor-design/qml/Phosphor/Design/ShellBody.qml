@@ -55,9 +55,6 @@ Item {
     // The outline is the outline of a bar at the top edge. For a vertical bar, the outline has x
     // and y in the opposite places, and the shapes turn it. `_bar` is the bar in that space.
     readonly property rect _bar: _vertical ? Qt.rect(bar.y, bar.x, bar.height, bar.width) : bar
-    // The size of the content along the bar, and away from the bar.
-    readonly property real _along: _vertical ? contentHeight : contentWidth
-    readonly property real _depth: _vertical ? contentWidth : contentHeight
     readonly property real _edge: 30 // a drawer keeps this far from the bar's ends, so both fillets fit
     property real _x: 0
     property real _w: 0
@@ -77,6 +74,11 @@ Item {
         const point = root.mapFromItem(source, 0, 0);
         const at = _vertical ? point.y : point.x;
         const size = _vertical ? source.height : source.width;
+        // The size of the content along the bar, and away from the bar. This function runs when
+        // the size of the content changes, so it reads the size and not a binding of it. A
+        // binding can have its old value at that time.
+        const along = _vertical ? contentHeight : contentWidth;
+        const depth = _vertical ? contentWidth : contentHeight;
         if (open) {
             // A drawer that opens from the closed state starts at the source. There is no earlier
             // position to move from.
@@ -91,11 +93,11 @@ Item {
             // A drawer that is not attached can be longer than the bar. It stays in the item.
             const room = _vertical ? height : width;
             const least = fused ? _bar.x + _edge : Metrics.pad;
-            const most = fused ? _bar.x + _bar.width - _edge - _along : room - Metrics.pad - _along;
-            const centered = at + size / 2 - _along / 2;
-            _w = _along;
-            _x = most < least ? (room - _along) / 2 : Math.max(least, Math.min(most, centered));
-            _h = _depth;
+            const most = fused ? _bar.x + _bar.width - _edge - along : room - Metrics.pad - along;
+            const centered = at + size / 2 - along / 2;
+            _w = along;
+            _x = most < least ? (room - along) / 2 : Math.max(least, Math.min(most, centered));
+            _h = depth;
         } else {
             _x = at;
             _w = size;
