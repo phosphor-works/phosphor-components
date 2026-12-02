@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Phosphor Works Team
+# SPDX-License-Identifier: CC0-1.0
+#
+# Licenses for files that cannot carry an SPDX header.
+
+version = 1
+
+[[annotations]]
+path = [".claude/settings.json", ".gitignore", "CMakePresets.json", "flake.lock"]
+SPDX-FileCopyrightText = "2026 Phosphor Works Team"
+SPDX-License-Identifier = "CC0-1.0"
+
+# The translations, which lupdate writes.
+[[annotations]]
+path = ["libs/phosphor-components/translations/*.ts"]
+SPDX-FileCopyrightText = "2026 Phosphor Works Team"
+SPDX-License-Identifier = "LGPL-2.1-or-later"
