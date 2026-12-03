@@ -5,12 +5,18 @@
 include(${CMAKE_CURRENT_LIST_DIR}/../../../cmake/PhosphorComponentsTesting.cmake)
 
 # Every component loads in a plain engine with the static module linked in, and
-# org.phosphor.animation beside it where phosphor-libs is in the tree (always,
-# except for a configure of this library on its own).
+# org.phosphor.animation beside it where phosphor-libs is in the tree or
+# installed (PHOSPHOR_LIBS_INSTALLED). Always, except for a configure of this
+# library on its own.
 phosphorcomponents_add_test(test_components_load PhosphorComponentsQmlplugin)
 string(JOIN "|" _phosphor_components_qml_joined ${_phosphor_components_qml})
 target_compile_definitions(test_components_load PRIVATE
     PHOSPHOR_COMPONENTS_QML_FILES="${_phosphor_components_qml_joined}")
+if(NOT TARGET PhosphorAnimationQmlplugin AND PHOSPHOR_LIBS_INSTALLED)
+    # The installed package exports the static module and gives its plugin
+    # this name.
+    find_package(PhosphorAnimation CONFIG REQUIRED)
+endif()
 if(TARGET PhosphorAnimationQmlplugin)
     target_link_libraries(test_components_load PRIVATE PhosphorAnimationQmlplugin)
     target_compile_definitions(test_components_load PRIVATE PHOSPHOR_COMPONENTS_WITH_ANIMATION)
