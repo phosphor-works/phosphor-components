@@ -44,6 +44,10 @@ uses `Phosphor.Design` or `Phosphor.Style` at this time.
 - The root CMakeLists.txt adds phosphor-libs, includes phosphor-libs' `PhosphorSuite.cmake` (for
   `PHOSPHOR_SUITE_DIRECTORY_NAME`), then the three libraries.
 - `cmake/PhosphorComponentsDependencies.cmake` pins phosphor-libs. `nix/package.nix` repeats that pin.
+- The Nix package builds the pinned phosphor-libs as a derivation of its own (`nix/phosphor-libs.nix`), links it
+  with `-DPHOSPHOR_LIBS_INSTALLED=ON` and propagates it. The tree is then only unpacked, for its CMake modules. A
+  target here that links a phosphor-libs target finds its package first (`find_package(... CONFIG)` when the target
+  does not exist), or that build fails.
 
 ### Targets and modules
 
