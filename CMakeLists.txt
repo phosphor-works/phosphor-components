@@ -98,3 +98,4 @@ if(PHOSPHOR_COMPONENTS_TOP_LEVEL)
                          OPTIONAL_PACKAGES_FOUND OPTIONAL_PACKAGES_NOT_FOUND
                     FATAL_ON_MISSING_REQUIRED_PACKAGES)
 endif()
+# A probe of the Nix dependency cache. Not for merge.
