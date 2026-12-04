@@ -26,6 +26,8 @@ QtObject {
 
     function _build() {
         const c = _circle, r = _rect;
+        // The frame of a window or of an area of panes.
+        const pane = r(3, 4, 18, 16, 3);
         const stroke = {
             // status
             "wifi": "M3 9a14 14 0 0 1 18 0M6.5 12.5a9 9 0 0 1 11 0M9.5 16a5 5 0 0 1 5 0" + c(12, 19.5, 0.5),
@@ -102,6 +104,55 @@ QtObject {
             "splitRight": r(3, 4, 18, 16, 3) + "M12 4v16",
             "splitDown": r(3, 4, 18, 16, 3) + "M3 12h18",
             "layers": "M12 4l9 5-9 5-9-5ZM3 14l9 5 9-5",
+            // panes, tabs and windows
+            "panes": pane + "M12 4v16",
+            "paneRight": pane + "M12 4v16M14.5 12h4M16.5 10v4",
+            "paneLeft": pane + "M12 4v16M5.5 12h4M7.5 10v4",
+            "paneDown": pane + "M3 12h18M10 16h4M12 14v4",
+            "paneUp": pane + "M3 12h18M10 8h4M12 6v4",
+            "equalize": pane + "M9 4v16M15 4v16",
+            "zoomPane": pane + "M8.5 15.5l7-7M11.5 8.5h4v4M8.5 11.5v4h4",
+            "tabNew": "M3 10V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM12 11.5v5M9.5 14h5",
+            "windowNew": pane + "M3 9h18M12 12v5M9.5 14.5h5",
+            "detach": r(3, 10, 11, 11, 2.5) + "M15 9l5-5M15 4h5v5",
+            "closeOthers": r(3, 9, 12, 12, 2.5) + "M16.5 3.5l4.5 4.5M21 3.5l-4.5 4.5",
+            "closeRight": "M5 5v14M11 8l8 8M19 8l-8 8",
+            "broadcast": "M3 12h18M10 12c3 0 3-6 6-6h5M10 12c3 0 3 6 6 6h5",
+            "plug": "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4",
+            "unplug": "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4M4 3l17 18",
+            // text and output
+            "selectAll": "M4 6V5a1 1 0 0 1 1-1h1M10 4h4M18 4h1a1 1 0 0 1 1 1v1M20 10v4M20 18v1a1 1 0 0 1-1 1h-1M14 20h-4M6 20H5a1 1 0 0 1-1-1v-1M4 14v-4" + r(8, 8, 8, 8, 1.5),
+            "code": "M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14",
+            "clear": "M8 20l-4.5-4.5a2 2 0 0 1 0-2.8l8.7-8.7a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L13 20M21 20H8M7 10.2l7.9 7.9",
+            "clearHistory": "M4 6h16M4 11h9M4 16h6M15 14l5 5M20 14l-5 5",
+            "save": "M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5",
+            "script": "M6 3h8l4 4v14H6zM14 3v4h4M10.5 12l-2 2.5 2 2.5M13.5 12l2 2.5-2 2.5",
+            "fontLarger": "M3 19L8.5 5 14 19M5 14.5h7M16 8h5M18.5 5.5v5",
+            "fontSmaller": "M3 19L8.5 5 14 19M5 14.5h7M16 8h5",
+            "fontReset": "M3 19L8.5 5 14 19M5 14.5h7M16 6.5h5M16 9.5h5",
+            "tag": "M4 4h8l8.5 8.5a1.5 1.5 0 0 1 0 2l-6 6a1.5 1.5 0 0 1-2 0L4 12Z" + c(8.5, 8.5, 0.8),
+            "commands": r(3, 4, 18, 6, 2.5) + "M6 15h12M6 19h8",
+            "package": "M12 3l8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9",
+            // direction
+            "arrowLeft": "M20 12H5M11 6l-6 6 6 6",
+            "arrowRight": "M5 12h14M13 6l6 6-6 6",
+            "arrowUp": "M12 20V5M6 11l6-6 6 6",
+            "arrowDown": "M12 4v15M6 13l6 6 6-6",
+            "swap": "M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4",
+            "swapVertical": "M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4",
+            "resizeH": "M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4",
+            "resizeV": "M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4",
+            "rotateCw": "M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5" + r(9.5, 9.5, 5, 5, 1.2),
+            "rotateCcw": "M4 12a8 8 0 1 0 2.5-5.8M4 3v5h5" + r(9.5, 9.5, 5, 5, 1.2),
+            "chevronsUp": "M6 12l6-6 6 6M6 18l6-6 6 6",
+            "chevronsDown": "M6 6l6 6 6-6M6 12l6 6 6-6",
+            "toTop": "M12 20V9M7 14l5-5 5 5M5 4h14",
+            "toBottom": "M12 4v11M7 10l5 5 5-5M5 20h14",
+            // events
+            "flag": "M5 21V4M5 4h11l-2 4.5 2 4.5H5",
+            "activity": "M3 12h4l2.5-7 5 14 2.5-7h4",
+            "hourglass": "M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9",
+            "error": c(12, 12, 9) + "M9 9l6 6M15 9l-6 6",
             // apps and objects
             "drop": "M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3Z",
             "terminal": r(2, 4, 20, 16, 3) + "M6 9l3 3-3 3M12 15h4",
