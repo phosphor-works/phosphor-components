@@ -40,9 +40,9 @@ ColumnLayout {
     /// editor self-updates it on toggle. Consumers may assign it (e.g. to
     /// clear locks when the selected effect changes).
     property var lockedParams: ({})
-    /// Forwarded to ParameterEditor: which parameter ids hold the asking
-    /// assignment's OWN value rather than the selected preset's. See the
-    /// property there for why the distinction needs showing at all.
+    /// Forwarded to ParameterEditor: which parameter ids hold a value laid over
+    /// the selected preset, and what each row says about it. See the property
+    /// there for the two kinds of mark.
     property var overriddenParams: ({})
     property bool enableLocking: true
     property bool enableRandomize: true

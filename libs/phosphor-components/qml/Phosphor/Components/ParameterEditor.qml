@@ -49,8 +49,13 @@ ColumnLayout {
     required property var parameters
     required property var currentValues
     property var lockedParams: ({})
-    /// Parameter ids whose value is the ASKING ASSIGNMENT'S own, laid over
-    /// whatever a named preset supplies, as a `{ paramId: true }` map.
+    /// Parameter ids whose value is laid over whatever a named preset supplies,
+    /// as a `{ paramId: mark }` map.
+    ///
+    /// A mark of `true` means the ASKING ASSIGNMENT'S own value, and the row says
+    /// "Changed here". A string mark is the text the row says instead, for a value
+    /// that comes from somewhere else, such as an ancestor that the assignment
+    /// inherits from. Both marks show the row name in bold.
     ///
     /// Empty by default, which is every host that has no preset axis: nothing is
     /// marked and the rows look exactly as they did. Where a preset IS engaged,
@@ -140,13 +145,19 @@ ColumnLayout {
         }
         return result;
     }
-    /// Whether @p data's parameter carries an edit of the asking assignment's
-    /// own. False for every host that passes no map, which is how a host with no
-    /// preset axis stays unmarked.
+    /// Whether @p data's parameter has a mark in `overriddenParams`. False for
+    /// every host that passes no map, which is how a host with no preset axis
+    /// stays unmarked.
     function _isOverridden(data) {
-        if (!data || !root.overriddenParams)
-            return false;
-        return root.overriddenParams[data.id] === true;
+        return root.overrideHint(data ? data.id : "").length > 0;
+    }
+    /// What a row says about the mark of @p paramId, or an empty string when the
+    /// parameter has no mark. See `overriddenParams`.
+    function overrideHint(paramId) {
+        const mark = root.overriddenParams ? root.overriddenParams[paramId] : undefined;
+        if (typeof mark === "string")
+            return mark;
+        return mark === true ? qsTr("Changed here, on top of the selected preset.", "@info:whatsthis") : "";
     }
 
     readonly property bool _hasAnyLocked: {
@@ -602,7 +613,7 @@ ColumnLayout {
                 // screen reader, and this row's whole job here is to tell the
                 // user which values are theirs rather than the preset's.
                 font.bold: root._isOverridden(modelData)
-                Accessible.description: root._isOverridden(modelData) ? qsTr("Changed here, on top of the selected preset.", "@info:whatsthis") : ""
+                Accessible.description: root.overrideHint(modelData ? modelData.id : "")
             }
 
             ParameterRow {
@@ -619,7 +630,7 @@ ColumnLayout {
                 // object and a description set on it announces nowhere. The property
                 // carries the hint down to the slider, spinbox, combo or button that
                 // actually takes focus.
-                overrideHint: root._isOverridden(modelData) ? qsTr("Changed here, on top of the selected preset.", "@info:whatsthis") : ""
+                overrideHint: root.overrideHint(modelData ? modelData.id : "")
                 paramData: modelData
                 currentValues: root.currentValues
                 lockedParams: root.lockedParams
@@ -670,7 +681,7 @@ ColumnLayout {
                     // See the wide delegate's twin: bold plus an accessible
                     // description, so the mark survives a screen reader.
                     font.bold: root._isOverridden(modelData)
-                    Accessible.description: root._isOverridden(modelData) ? qsTr("Changed here, on top of the selected preset.", "@info:whatsthis") : ""
+                    Accessible.description: root.overrideHint(modelData ? modelData.id : "")
                 }
 
                 Label {
@@ -699,7 +710,7 @@ ColumnLayout {
                 // See the wide delegate's twin: announced on the focusable controls,
                 // not only on the label, and through `overrideHint` because this
                 // delegate's root Item has no accessible role of its own.
-                overrideHint: root._isOverridden(modelData) ? qsTr("Changed here, on top of the selected preset.", "@info:whatsthis") : ""
+                overrideHint: root.overrideHint(modelData ? modelData.id : "")
                 paramData: modelData
                 currentValues: root.currentValues
                 lockedParams: root.lockedParams
