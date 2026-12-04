@@ -80,6 +80,32 @@ private Q_SLOTS:
         QVERIFY2(object, qPrintable(component.errorString()));
     }
 
+    // A mark of true says "Changed here". A string mark is the text the row says
+    // instead, for a value that an ancestor of the assignment stores.
+    void overrideHint()
+    {
+        QQmlEngine engine;
+        QQmlComponent component(&engine);
+        component.setData(
+            "import QtQuick\nimport Phosphor.Components\n"
+            "ParameterEditor { parameters: []; currentValues: ({}); "
+            "overriddenParams: ({ own: true, inherited: \"Changed on All Windows.\", off: false }) }\n",
+            QUrl(QStringLiteral("inline.qml")));
+        QVERIFY2(!component.isError(), qPrintable(component.errorString()));
+        std::unique_ptr<QObject> editor(component.create());
+        QVERIFY2(editor, qPrintable(component.errorString()));
+        const auto hint = [&editor](const QString& paramId) {
+            QVariant result;
+            QMetaObject::invokeMethod(editor.get(), "overrideHint", Q_RETURN_ARG(QVariant, result),
+                                      Q_ARG(QVariant, paramId));
+            return result.toString();
+        };
+        QCOMPARE(hint(QStringLiteral("own")), QStringLiteral("Changed here, on top of the selected preset."));
+        QCOMPARE(hint(QStringLiteral("inherited")), QStringLiteral("Changed on All Windows."));
+        QCOMPARE(hint(QStringLiteral("off")), QString());
+        QCOMPARE(hint(QStringLiteral("absent")), QString());
+    }
+
 private:
     static bool animationAvailable(QQmlEngine& engine)
     {
