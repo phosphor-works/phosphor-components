@@ -26,6 +26,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `Toast`, `PreviewFrame` and `SummaryTree`. `ExpandRow` has `movable` for a row that the user moves in its list, and
   `ColorButton` has `automatic` for a color that comes from the color scheme.
 - `ScreenMap` in `Phosphor.Design` shows the monitors of the user in their real positions, and the user selects one.
+- The icon set has 45 icons for the actions of a terminal and of an app with panes and tabs. A split shows the side
+  that gets the new pane (`paneRight`, `paneLeft`, `paneDown`, `paneUp`). The set also has the arrows, `swap`,
+  `resizeH`, `resizeV`, `rotateCw`, `rotateCcw`, `equalize`, `zoomPane`, `tabNew`, `windowNew`, `detach`, `closeOthers`,
+  `closeRight`, `broadcast`, `plug`, `unplug`, `selectAll`, `code`, `clear`, `clearHistory`, `save`, `script`, the
+  three sizes of the font, `tag`, `commands`, `package`, `flag`, `activity`, `hourglass` and `error`.
 - `ColorPicker` in `Phosphor.Design` is the color picker of the apps: a field for saturation and brightness, a bar for
   the hue, a bar for the alpha, the value as text and the brand colors. `ColorButton` opens it next to the button and
   sends `edited`. Set `picker` to false for an app that has a picker of its own.
