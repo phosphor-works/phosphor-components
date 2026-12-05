@@ -9,7 +9,7 @@
 #
 # The components import org.phosphor.animation from phosphor-libs at run time,
 # and the tests load every component, so the tree builds phosphor-libs with
-# them. An app that adds this tree as a subproject (PlasmaZones) has added
+# them. An app that adds this tree as a subproject has added
 # phosphor-libs already, from its own pin, and
 # phosphor_components_add_phosphor_libs() then uses that tree and fetches
 # nothing. The app's pin wins.

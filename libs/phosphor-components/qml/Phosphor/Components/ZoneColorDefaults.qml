@@ -77,8 +77,8 @@ QtObject {
     // settings object injects the pipeline colours over these anyway.
 
     // Effective zone colors from the SETTINGS PIPELINE. Hosts that have a
-    // settings object INJECT it here (PlasmaZones' settings app assigns
-    // `settingsSource = appSettings` from its Main.qml; its daemon instead
+    // settings object INJECT it here (a settings app assigns
+    // `settingsSource = appSettings` from its Main.qml; a daemon instead
     // PUSHES pipeline values into its overlay slots, which override these
     // defaults). NOTE: this must be an explicit assignment — a compiled
     // QML module's singleton has no creation-context chain, so it can NOT

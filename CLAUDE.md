@@ -27,7 +27,7 @@ module, or uses the installed plugin. The tree builds on phosphor-libs.
 | --- | --- |
 | `Phosphor.Design` | The tokens (`Theme`, `Metrics`, `Motion`, `Icons`), the motion types and the components of the design language |
 | `Phosphor.Style` | A Qt Quick Controls style on `Phosphor.Design`. An app calls `QQuickStyle::setStyle("Phosphor.Style")` to use it |
-| `Phosphor.Components` | The components that came from PlasmaZones: layout cards and zone previews, badges, popup frames and the shader parameter editor. They use Kirigami |
+| `Phosphor.Components` | The components that came from an app: layout cards and zone previews, badges, popup frames and the shader parameter editor. They use Kirigami |
 
 The storybook of these modules is the design-language repository. It shows each component in each state. No app
 uses `Phosphor.Design` or `Phosphor.Style` at this time.
@@ -100,6 +100,9 @@ repository (`cpp-ci.yml`): the `dev` preset on Arch and on Fedora 44, with `QT_Q
 - Nothing here links or imports phosphor-shell-libs, phosphor-engine-libs or an app. A component takes plain values
   and reports user actions as signals. It reads no app state. A host injects settings, as `ZoneColorDefaults`
   takes a host object through `settingsSource`.
+- Nothing here names an app: not in code, tests, CMake, documents or comments. An app supplies what is its own,
+  as it registers its logo with `Icons.register()`. `tools/check-app-names.py` (from `workspace/tools/sync`) fails
+  the CI on an app name. The release history of `CHANGELOG.md` is the only exception.
 
 ### Tokens
 
@@ -160,7 +163,7 @@ The Foundations stories of the design-language repository contain the full guide
 
 ### License
 
-Every file, tests included, is `LGPL-2.1-or-later`. The components came from PlasmaZones (GPL). Code that moves in
+Every file, tests included, is `LGPL-2.1-or-later`. The components came from an app under the GPL. Code that moves in
 from an app is a relicense (see the conventions).
 
 ## Code
@@ -192,14 +195,14 @@ from an app is a relicense (see the conventions).
 
 ### How apps consume it
 
-- PlasmaZones pins one commit in `cmake/PlasmaZonesDependencies.cmake` and repeats it in
-  `packaging/nix/package.nix`. `plasmazones_add_phosphor_components()` adds this tree with CPM after phosphor-libs
-  and forces `PHOSPHOR_COMPONENTS_QML_INSTALL` OFF, because the app links the static module.
+- An app pins one commit in its `cmake/<Project>Dependencies.cmake` and repeats it in its Nix recipe. The app adds
+  this tree with CPM after phosphor-libs and forces `PHOSPHOR_COMPONENTS_QML_INSTALL` OFF, because it links the
+  static module.
 - Build an app against a local checkout with `-DCPM_phosphor-components_SOURCE=<dir>`, or use the workspace
-  superbuild (`cmake --workflow --preset plasmazones` in `../workspace`), which sets that for every library.
+  superbuild (the preset of the app in `../workspace`), which sets that for every library.
 - After a change merges here, move the app's pin: VERSION, URL, FILE and SHA256 together, in both files.
-- A host loads the `phosphor-components` catalog itself with a `QTranslator` (PlasmaZones does it in
-  `translationloader.cpp`). The library's `README.md` has the snippet.
+- A host loads the `phosphor-components` catalog itself with a `QTranslator`. The library's `README.md` has the
+  snippet.
 
 ### The storybook
 

@@ -5,8 +5,8 @@
 
 phosphor-components holds the LGPL QML that the Phosphor apps share, as three modules. `Phosphor.Design` has the
 tokens and the components of the design language. `Phosphor.Style` is its Qt Quick Controls style.
-`Phosphor.Components` has layout cards, zone previews, badges, popup frames and the shader parameter editor, which
-the overlays, the settings and the editor of PlasmaZones use. The
+`Phosphor.Components` has layout cards, zone previews, badges, popup frames and the shader parameter editor, for the
+overlays, the settings and the editor of an app. The
 [design-language](https://github.com/phosphor-works/design-language) repository is the storybook that shows them.
 The modules use [phosphor-libs](https://github.com/phosphor-works/phosphor-libs).
 

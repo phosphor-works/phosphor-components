@@ -9,11 +9,31 @@ import QtQuick
 //
 // An entry is { d, fill, box }. With `fill`, Icon fills the shape and draws no stroke. `box` is [x,
 // y, size] for a drawing that is not on the 24 unit grid (the logos).
+//
+// The set holds the symbols and the logo of the suite. An app adds its own logo with register()
+// before it shows the logo:
+//
+//   Icons.register("example", { "d": "M...Z", "fill": true, "box": [0, 0, 1024] })
 QtObject {
-    readonly property var set: _build()
+    readonly property var set: Object.assign({}, _builtIn, _registered)
+
+    readonly property var _builtIn: _build()
+    property var _registered: ({})
 
     function has(name: string): bool {
         return set[name] !== undefined;
+    }
+
+    // Adds the entry `name`, or replaces it. `fill` is true and `box` is the 24 unit grid when the
+    // entry does not set them.
+    function register(name: string, entry: var) {
+        const all = Object.assign({}, _registered);
+        all[name] = {
+            "d": entry.d,
+            "fill": entry.fill ?? true,
+            "box": entry.box ?? [0, 0, 24]
+        };
+        _registered = all;
     }
 
     function _circle(cx, cy, r) {
@@ -203,14 +223,6 @@ QtObject {
             "phosphor": {
                 "box": [206, 206, 612],
                 "d": "M583 358L598 362L612 367L626 374L639 381L652 389L664 398L676 408L686 419L695 431L703 444L709 458L714 472L716 487L714 502L702 516L689 504L685 492L681 480L678 469L674 457L669 446L664 434L658 423L650 412L641 401L632 391L621 382L609 373L597 365L583 358ZM696 553L706 571L704 588L698 603L690 618L680 631L668 643L654 653L640 661L624 669L608 674L592 678L575 681L559 682L541 676L555 665L569 658L582 651L594 643L605 635L616 626L626 617L635 607L643 598L652 589L660 579L668 570L678 560L696 553ZM483 676L465 682L449 681L432 678L416 674L400 669L384 661L370 653L356 643L344 631L334 618L326 603L320 588L318 571L328 553L346 560L356 570L364 579L372 589L381 598L389 607L398 617L408 626L419 635L430 643L442 651L455 658L469 665L483 676ZM322 516L310 502L308 487L310 472L315 458L321 444L329 431L338 419L348 408L360 398L372 389L385 381L398 374L412 367L426 362L441 358L427 365L415 373L403 382L392 391L383 401L374 412L366 423L360 434L355 446L350 457L346 469L343 480L339 492L335 504L322 516ZM512 206C540 372 540 652 512 818C484 652 484 372 512 206Z"
-            },
-            "facet": {
-                "box": [240, 240, 544],
-                "d": "M554.7 408.9L615.1 469.3L615.1 554.7L554.7 615.1L469.3 615.1L408.9 554.7L408.9 469.3L469.3 408.9ZM469.3 392.2L512 250.5L554.7 392.2ZM566.5 397.1L696.9 327.1L626.9 457.5ZM631.8 469.3L773.5 512L631.8 554.7ZM626.9 566.5L696.9 696.9L566.5 626.9ZM554.7 631.8L512 773.5L469.3 631.8ZM457.5 626.9L327.1 696.9L397.1 566.5ZM392.2 554.7L250.5 512L392.2 469.3ZM397.1 457.5L327.1 327.1L457.5 397.1Z"
-            },
-            "afterglow": {
-                "box": [222, 222, 580],
-                "d": "M512 230C484 410 394 650 286 794C336 614 424 374 512 230ZM512 230C600 374 688 614 738 794C630 650 540 410 512 230ZM298 486C340 564 416 600 492 604C478 620 466 628 450 626C372 616 312 566 298 486ZM532 604C608 600 684 564 726 486C712 566 652 616 574 626C558 628 546 620 532 604Z"
             }
         };
         const out = {};

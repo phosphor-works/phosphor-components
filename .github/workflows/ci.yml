@@ -6,8 +6,8 @@
 # each one does. This file passes only what differs here.
 #
 # phosphor-libs comes from the commit cmake/PhosphorComponentsDependencies.cmake
-# pins. PlasmaZones, which builds this tree from a pinned commit, tests it again
-# inside its own build. The Nix package builds that phosphor-libs as a
+# pins. An app that builds this tree from a pinned commit tests it again inside
+# its own build. The Nix package builds that phosphor-libs as a
 # derivation of its own, which the shared CI caches.
 
 name: CI
@@ -37,7 +37,7 @@ jobs:
       pin-file: cmake/PhosphorComponentsDependencies.cmake
       # Run in the suite CI images of the packaging repository.
       ci-images: true
-      # PlasmaZones, which ships on Fedora, builds these components.
+      # An app that ships on Fedora builds these components.
       fedora: true
       nix-verify: |
         module=$(find result/lib -path '*/Phosphor/Components/qmldir' | head -1)
@@ -51,3 +51,14 @@ jobs:
           || { echo "::error::the package installed no phosphor-components catalog"; exit 1; }
         # phosphor-libs is a derivation of its own, which the package propagates.
         grep -q -- '-phosphor-libs-' result/nix-support/propagated-build-inputs || { echo "::error::the package does not propagate phosphor-libs"; exit 1; }
+
+  app-names:
+    name: App names
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that no tracked file names an app
+        run: |
+          python3 tools/check-app-names.py --selftest
+          python3 tools/check-app-names.py
