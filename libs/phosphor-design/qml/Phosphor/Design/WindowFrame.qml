@@ -10,7 +10,7 @@ import QtQuick.Effects
 // window has the cyan edge and a bright title. A window that is not focused has a dim title. Put
 // the controls of the app in `tools`. They appear before the window buttons.
 //
-//   WindowFrame { icon: "terminal"; title: "Afterglow"; focused: true; Terminal { anchors.fill: parent } }
+//   WindowFrame { icon: "terminal"; title: "Terminal"; focused: true; Terminal { anchors.fill: parent } }
 Rectangle {
     id: root
 

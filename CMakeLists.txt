@@ -6,7 +6,7 @@
 # phosphor-libs, the commit cmake/PhosphorComponentsDependencies.cmake pins.
 #
 # Standalone (`cmake --workflow --preset dev`) this tree adds phosphor-libs and
-# then the library. An app that adds it as a subproject (PlasmaZones) has added
+# then the library. An app that adds it as a subproject has added
 # phosphor-libs already, and its pin is the one in use.
 
 # 3.23: the phosphor-libs tree added below asks for it (target_sources with

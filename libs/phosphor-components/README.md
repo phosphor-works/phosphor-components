@@ -9,8 +9,8 @@ of `Phosphor.Design` (the `phosphor-design` library) will replace it.
 
 ## Responsibility
 
-The module is one place for the QML parts that several apps draw. The parts came from PlasmaZones, where the
-overlays, the settings app and the editor shared them. They keep the behavior that they had in PlasmaZones.
+The module is one place for the QML parts that several apps draw. The parts came from an app, where the overlays,
+the settings app and the editor shared them. They keep the behavior that they had there.
 
 - **Data in, signals out.** A component takes plain values, for example the zones of a layout in relative geometry,
   or the description and current value of a parameter. It reports the actions of the user as signals. It reads no
