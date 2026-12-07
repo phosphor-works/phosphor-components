@@ -94,6 +94,13 @@ add_subdirectory(libs/phosphor-style)      # Phosphor.Style: the Qt Quick Contro
 add_subdirectory(libs/phosphor-components) # Phosphor.Components QML module and its catalog
 
 if(PHOSPHOR_COMPONENTS_TOP_LEVEL)
+    # Every test of this tree runs with the test isolation of phosphor-libs.
+    # Last, so that it sees every test.
+    if(PHOSPHOR_COMPONENTS_TESTS)
+        include(PhosphorTestIsolation)
+        phosphor_check_test_isolation()
+    endif()
+
     feature_summary(WHAT REQUIRED_PACKAGES_FOUND REQUIRED_PACKAGES_NOT_FOUND
                          OPTIONAL_PACKAGES_FOUND OPTIONAL_PACKAGES_NOT_FOUND
                     FATAL_ON_MISSING_REQUIRED_PACKAGES)
